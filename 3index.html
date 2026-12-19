@@ -1,0 +1,3418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d3b2f" />
+  <meta name="description" content="Liwa Local Sessions — Group-based farm and cultural experiences connecting visitors with local hosts in Al Dhafra." />
+  <title>Liwa Local Sessions — Experience the Real Al Dhafra</title>
+  <style>
+    :root {
+      --palm: #1d3b2f;
+      --palm-2: #2c5443;
+      --terracotta: #b85d3b;
+      --terracotta-2: #9c492b;
+      --terracotta-soft: #f7e8e1;
+      --gold: #b6833c;
+      --gold-soft: #f7eedc;
+      --sand: #efe3cf;
+      --cream: #fbf7ef;
+      --card: #ffffff;
+      --ink: #1b2722;
+      --muted: #616e67;
+      --line: #e5dfd3;
+      --ok-bg: #e5f3eb;
+      --ok-fg: #1b5e3a;
+      --warn-bg: #fdf1dc;
+      --warn-fg: #8c5811;
+      --bad-bg: #fbe7e5;
+      --bad-fg: #992f26;
+      --shadow: 0 16px 44px rgba(29, 59, 47, 0.09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Top Notice & Simulated Role Bar */
+    .top-notice {
+      background: var(--palm);
+      color: #f6efe2;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.01em;
+    }
+    .top-notice strong { color: #f2cb80; }
+
+    .role-strip {
+      background: var(--sand);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 16px;
+    }
+    .role-strip-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--palm);
+    }
+    .role-switch {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .role-btn {
+      border: 0;
+      background: transparent;
+      color: var(--palm);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: 0.16s;
+    }
+    .role-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 247, 239, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: start;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--palm);
+      color: #f3cf86;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--palm);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--sand);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--palm);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.55); }
+    .nav-tab.active { background: var(--palm); color: #fff; }
+    .pill-count {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--palm);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--palm);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 17px;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s, background 0.16s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--palm); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--palm-2); }
+    .btn-terracotta { background: var(--terracotta); color: #fff; }
+    .btn-terracotta:hover:not(:disabled) { background: var(--terracotta-2); }
+    .btn-outline { background: #fff; color: var(--palm); border: 1px solid #cbbda6; }
+    .btn-outline:hover:not(:disabled) { background: var(--sand); }
+    .btn-sm { padding: 7px 13px; font-size: 12px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1.5px;
+      background: var(--terracotta);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-forming { background: var(--gold-soft); color: #835616; }
+    .status-minimum_reached { background: var(--terracotta-soft); color: var(--terracotta-2); }
+    .status-reconfirm_required { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #e7c27d; }
+    .status-confirmed { background: var(--ok-bg); color: var(--ok-fg); }
+    .status-declined, .status-cancelled { background: var(--bad-bg); color: var(--bad-fg); }
+
+    .demo-tag {
+      display: inline-block;
+      background: rgba(255, 250, 240, 0.96);
+      color: #7c5620;
+      border: 1px solid #e7d5b5;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* Layout Containers */
+    .container { max-width: 1180px; margin: auto; padding: 32px 20px 68px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 42px 20px 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--palm);
+      margin: 14px 0 16px;
+    }
+    .hero h1 span { color: var(--terracotta); font-style: italic; font-weight: 400; }
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-media {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 410px;
+      box-shadow: var(--shadow);
+      background: var(--sand);
+    }
+    .hero-media img { width: 100%; height: 410px; object-fit: cover; }
+    .hero-card-overlay {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 252, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+    }
+
+    /* Visitor and farmer entry journeys */
+    .journey-band {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 42px 20px 38px;
+      background: rgba(239, 227, 207, 0.34);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 76px;
+    }
+    .journey-heading { max-width: 720px; margin: 0 auto 24px; text-align: center; }
+    .journey-heading h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(26px, 3.3vw, 36px);
+      color: var(--palm);
+      margin: 8px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .journey-heading p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .journey-card {
+      min-width: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(37, 55, 43, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .journey-card.host-card { border-top: 4px solid var(--terracotta); }
+    .journey-card.visitor-card { border-top: 4px solid var(--palm); }
+    .journey-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .journey-card-top > div { min-width: 0; }
+    .journey-icon {
+      width: 48px; height: 48px; flex: 0 0 48px;
+      display: grid; place-items: center; border-radius: 15px;
+      background: var(--sand); color: var(--palm); font-size: 22px; font-weight: 800;
+    }
+    .host-card .journey-icon { background: var(--terracotta-soft); color: var(--terracotta); }
+    .journey-kicker { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 4px; }
+    .journey-card h3 { font-family: Georgia, serif; font-size: 22px; color: var(--palm); margin: 0; line-height: 1.2; overflow-wrap: break-word; }
+    .journey-desc { color: var(--muted); font-size: 13.5px; line-height: 1.65; margin: 0 0 18px; }
+    .journey-steps { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 12px; }
+    .journey-steps li { display: flex; align-items: flex-start; gap: 11px; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+    .journey-steps li > span:last-child { min-width: 0; }
+    .journey-step-num { width: 23px; height: 23px; flex: 0 0 23px; display: grid; place-items: center; border-radius: 50%; background: var(--sand); color: var(--palm); font-size: 11px; font-weight: 800; }
+    .journey-action { margin-top: auto; }
+    .journey-action .btn { width: 100%; padding: 12px 18px; font-size: 13.5px; white-space: normal; text-align: center; }
+
+    /* Sections */
+    .section-block { max-width: 1180px; margin: auto; padding: 48px 20px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-header h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(26px, 3.3vw, 38px);
+      color: var(--palm);
+      margin: 8px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .section-header p { color: var(--muted); max-width: 450px; margin: 0; font-size: 13.5px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-family: Georgia, serif; color: var(--palm); font-size: 18.5px; margin-bottom: 8px; }
+    .step-card p { color: var(--muted); font-size: 13px; margin: 0; }
+
+    .two-col-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .benefit-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .benefit-box.palm-box { background: var(--palm); color: #f6efe2; border-color: var(--palm); }
+    .benefit-box h3 { font-family: Georgia, serif; font-size: 21px; margin-bottom: 12px; }
+    .benefit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 13.5px; }
+    .benefit-list li { display: flex; gap: 9px; align-items: flex-start; }
+
+    /* Filters */
+    .filter-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(29, 59, 47, 0.04);
+    }
+    .cat-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--palm);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .chip.active, .chip:hover { background: var(--palm); color: #fff; border-color: var(--palm); }
+    .filter-controls { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 10px; }
+    .filter-controls input, .filter-controls select {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* Experience Cards */
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .exp-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .exp-img-wrap { position: relative; height: 198px; background: var(--sand); }
+    .exp-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .exp-img-wrap .demo-tag { position: absolute; top: 11px; inset-inline-start: 11px; }
+    .exp-cat-pill {
+      position: absolute;
+      bottom: 11px;
+      inset-inline-start: 11px;
+      background: rgba(29, 59, 47, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .exp-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .exp-meta-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .exp-body h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: var(--palm);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .exp-host-line { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
+    .group-meter {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 11px;
+      margin-bottom: 12px;
+    }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #e3dacb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--palm);
+      border-radius: 999px;
+      transition: width 0.3s;
+    }
+    .progress-fill.terracotta { background: var(--terracotta); }
+    .exp-footer {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .price-tag strong { font-size: 17px; color: var(--palm); }
+    .price-tag span { font-size: 11px; color: var(--muted); display: block; }
+
+    /* Experience Details View */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .detail-hero-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 22px;
+      margin-bottom: 18px;
+      background: var(--sand);
+    }
+    .detail-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .session-row {
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--cream);
+      transition: border-color 0.2s;
+    }
+    .session-row.highlighted {
+      border-color: var(--terracotta);
+      background: #fffaf5;
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.14);
+    }
+    .session-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .invite-banner {
+      background: var(--gold-soft);
+      border: 1px solid #e4cfa3;
+      border-radius: 13px;
+      padding: 12px;
+      margin-top: 11px;
+    }
+    .invite-sync-notice {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border: 1px solid #e4cfa3;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.72);
+      color: #76571f;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .invite-sync-notice strong { color: var(--palm); }
+    .invite-link-box { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; }
+    .invite-link-box input {
+      flex: 1;
+      min-width: 160px;
+      border: 1px solid #d5c39c;
+      background: #fff;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    /* Farmer Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat-card small { color: var(--muted); font-size: 12px; font-weight: 600; display: block; }
+    .stat-card strong { font-family: Georgia, serif; font-size: 28px; color: var(--palm); display: block; margin-top: 4px; }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .confirm-alert {
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--terracotta);
+      border-radius: 13px;
+      padding: 13px;
+      margin: 10px 0;
+    }
+    .calc-box {
+      background: var(--palm);
+      color: #f6efe2;
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .calc-box h3 { font-family: Georgia, serif; font-size: 21px; color: #fff; margin-bottom: 6px; }
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      font-size: 13px;
+    }
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f4cf86;
+    }
+    .calc-total strong { font-size: 26px; font-family: Georgia, serif; }
+
+    /* Forms & Modals */
+    .form-grid { display: grid; gap: 13px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    label.field { display: grid; gap: 5px; font-size: 12px; font-weight: 700; color: var(--palm); }
+    label.field input, label.field select, label.field textarea {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      width: 100%;
+    }
+    label.field input:focus, label.field select:focus, label.field textarea:focus { border-color: var(--palm); }
+
+    .addon-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--cream);
+      margin-bottom: 8px;
+    }
+    .qty-stepper { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 800;
+      color: var(--palm);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 32, 25, 0.62);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: min(540px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--cream);
+      color: var(--palm);
+      font-size: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--palm);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: 0.22s;
+      z-index: 90;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      background: #142920;
+      color: #d7e0d9;
+      padding: 36px 20px 24px;
+      margin-top: 36px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-note {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      font-size: 11.5px;
+      color: #9db0a4;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .detail-layout, .dashboard-grid, .two-col-benefits { grid-template-columns: 1fr; }
+      .journey-grid { gap: 18px; }
+      .journey-card { padding: 22px; }
+      .journey-card h3 { font-size: 20px; }
+      .exp-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-controls { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-tabs {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 16px;
+        padding: 10px;
+        box-shadow: var(--shadow);
+      }
+      .nav-tabs.open { display: flex; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .exp-grid, .steps-grid, .filter-controls, .form-row-2, .journey-grid { grid-template-columns: 1fr; }
+      .hero-media, .hero-media img { min-height: 270px; height: 270px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Prototype Disclosure Banner -->
+  <div class="top-notice" id="topNotice">
+    <strong>Tatweer Hackathon 2026 Prototype:</strong> Illustrative Al Dhafra experiences &amp; browser-stored demo bookings. No real payments or confirmed farm partnerships yet.
+  </div>
+
+  <!-- Simulated Role Switcher Bar -->
+  <div class="role-strip">
+    <div class="role-strip-inner">
+      <span id="roleNoticeText">Active Role: <strong>Visitor Demo</strong> (Simulated role switch — no real login/authentication)</span>
+      <div class="role-switch" role="group" aria-label="Demo role switcher">
+        <button type="button" class="role-btn active" id="roleVisitorBtn" onclick="setDemoRole('visitor')">Visitor Demo</button>
+        <button type="button" class="role-btn" id="roleFarmerBtn" onclick="setDemoRole('farmer')">Farmer Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <button type="button" class="brand" data-nav="home">
+        <div class="brand-badge">🌴</div>
+        <div>
+          <div class="brand-title" id="brandTitle">Liwa Local Sessions</div>
+          <div class="brand-sub" id="brandSub">Al Dhafra Community Experiences</div>
+        </div>
+      </button>
+
+      <div class="nav-right">
+        <div class="nav-tabs" id="navTabs">
+          <button type="button" class="nav-tab active" data-nav="home">Home</button>
+          <button type="button" class="nav-tab" data-nav="discover">Discover Experiences</button>
+          <button type="button" class="nav-tab" data-nav="bookings">My Bookings <span class="pill-count">0</span></button>
+        </div>
+        <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">عربي</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE 1: HOMEPAGE -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" id="heroEyebrow">Community Track · Al Dhafra</div>
+          <h1 id="heroHeadline">Experience the <span>Real</span> Al Dhafra.</h1>
+          <p class="hero-sub" id="heroSub">
+            Discover local farms, meet the people behind them, and enjoy authentic experiences while supporting the local community.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary" data-nav="discover" id="heroExploreBtn">Explore Experiences →</button>
+            <button type="button" class="btn btn-outline" onclick="scrollToJourneySection()" id="heroHostBtn">Choose Your Path ↓</button>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:16px;" id="heroFootnote">
+            Group-based booking pools visitors together so local farmers host worthwhile groups instead of isolated single requests.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <img id="heroImg" alt="Golden desert sand dunes and date palms of Liwa in Al Dhafra" />
+          <div class="hero-card-overlay">
+            <div>
+              <span class="demo-tag" style="margin-bottom:4px" id="heroCardTag">Featured Demo Session</span>
+              <strong style="display:block;color:var(--palm);font-size:14px;" id="heroCardTitle">Discover a Traditional Date Farm</strong>
+              <small style="color:var(--muted);" id="heroCardMeta">AED 40 / visitor · Min 3, Max 5 visitors · Liwa Oasis</small>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openExperience(1)" id="heroCardBtn">View →</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Choose a visitor or farmer journey -->
+      <section class="journey-band" id="choose-path" aria-labelledby="journeyTitle">
+        <div class="journey-heading">
+          <div class="eyebrow" id="journeyEyebrow">GET STARTED</div>
+          <h2 id="journeyTitle">Choose How You’d Like to Take Part</h2>
+          <p id="journeySub">Discover authentic Al Dhafra experiences or share your local knowledge and welcome visitors.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card visitor-card">
+            <div class="journey-card-top">
+              <span class="journey-icon" aria-hidden="true">✦</span>
+              <div>
+                <div class="journey-kicker" id="journeyVisitorKicker">VISITOR JOURNEY</div>
+                <h3 id="journeyVisitorTitle">Explore as a Visitor</h3>
+              </div>
+            </div>
+            <p class="journey-desc" id="journeyVisitorDesc">Experience local farms, meet their hosts and discover authentic activities across Al Dhafra.</p>
+            <ol class="journey-steps" id="journeyVisitorSteps">
+              <li><span class="journey-step-num">1</span><span>Discover local experiences.</span></li>
+              <li><span class="journey-step-num">2</span><span>Join a group and invite friends.</span></li>
+              <li><span class="journey-step-num">3</span><span>Reserve local products and track your booking.</span></li>
+            </ol>
+            <div class="journey-action">
+              <button type="button" class="btn btn-primary" onclick="setDemoRole('visitor', 'discover')" id="journeyVisitorBtn">Explore Experiences →</button>
+            </div>
+          </article>
+          <article class="journey-card host-card">
+            <div class="journey-card-top">
+              <span class="journey-icon" aria-hidden="true">⌂</span>
+              <div>
+                <div class="journey-kicker" id="journeyFarmerKicker">FARMER JOURNEY</div>
+                <h3 id="journeyFarmerTitle">Host as a Farmer</h3>
+              </div>
+            </div>
+            <p class="journey-desc" id="journeyFarmerDesc">Turn your farm, craft or local knowledge into memorable experiences for visitors.</p>
+            <ol class="journey-steps" id="journeyFarmerSteps">
+              <li><span class="journey-step-num">1</span><span>Create your local experience.</span></li>
+              <li><span class="journey-step-num">2</span><span>Manage group requests and product reservations.</span></li>
+              <li><span class="journey-step-num">3</span><span>Confirm sessions and view potential earnings.</span></li>
+            </ol>
+            <div class="journey-action">
+              <button type="button" class="btn btn-terracotta" onclick="setDemoRole('farmer', 'host')" id="journeyFarmerBtn">Open Farmer Dashboard →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3-Step Group Booking Explanation -->
+      <div class="section-block" style="padding-top:8px">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="howEyebrow">How Group Booking Works</div>
+            <h2 id="howTitle">Built around real farm schedules.</h2>
+          </div>
+          <p id="howSub">Farmers only open their gates when a minimum group size is reached—making every session worthwhile.</p>
+        </div>
+        <div class="steps-grid" id="stepsGrid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Join or Start a Group</h3>
+            <p>Pick an open session or request a new date. Optionally reserve fresh Khalas dates or Sidr honey for farm pickup.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Invite Friends to Unlock</h3>
+            <p>Share a demo invitation snapshot. Bookings made on another device will not update this browser.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Host Confirms &amp; You Visit</h3>
+            <p>Once the minimum group is reached, the farmer reviews and confirms the session—earning hosting fees plus farm-gate orders.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Experiences Grid -->
+      <div class="section-block" style="padding-top:8px">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="featEyebrow">Illustrative Catalogue</div>
+            <h2 id="featTitle">Featured Al Dhafra Experiences</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-nav="discover" id="featAllBtn">See all experiences →</button>
+        </div>
+        <div class="exp-grid" id="featuredGrid"></div>
+      </div>
+
+      <!-- Community Impact Comparison -->
+      <div class="section-block" style="padding-top:8px">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="impactEyebrow">Community Impact</div>
+            <h2 id="impactTitle">Keeping tourism value inside Al Dhafra.</h2>
+          </div>
+          <p id="impactSub">Designed to help local farms, artisans, and youth guides generate new income beyond peak festival weeks.</p>
+        </div>
+        <div class="two-col-benefits" id="benefitsGrid">
+          <div class="benefit-box palm-box">
+            <h3>For Local Farmers &amp; Hosts</h3>
+            <ul class="benefit-list">
+              <li><span>✓</span><span>Earn direct hosting income from existing farms, skills, and heritage knowledge.</span></li>
+              <li><span>✓</span><span>Minimum group thresholds ensure visits are worth your time and preparation.</span></li>
+              <li><span>✓</span><span>Sell fresh dates, honey, and crafts directly to guests with zero retail middlemen.</span></li>
+              <li><span>✓</span><span>Full control over dates, guest limits, public visitor zones, and final approval.</span></li>
+            </ul>
+          </div>
+          <div class="benefit-box">
+            <h3>For Visitors</h3>
+            <ul class="benefit-list">
+              <li><span>✓</span><span>Step inside real Al Dhafra farms and artisan workshops instead of generic tourist stops.</span></li>
+              <li><span>✓</span><span>Affordable per-person pricing made possible by pooling small visitor groups together.</span></li>
+              <li><span>✓</span><span>Reserve authentic farm products in advance to collect fresh at the end of your visit.</span></li>
+              <li><span>✓</span><span>Clear group status tracking from initial request to host confirmation.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DISCOVER EXPERIENCES -->
+    <section id="view-discover" class="view">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="discEyebrow">Explore Al Dhafra</div>
+            <h2 id="discTitle">Discover Local Experiences</h2>
+          </div>
+          <p id="discSub">Filter by category, town, budget, or group status. All listings below are clearly labelled demonstration examples.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="cat-chips" id="categoryChips"></div>
+          <div class="filter-controls">
+            <input type="search" id="searchQuery" placeholder="Search farm walks, crafts, hosts..." aria-label="Search experiences" />
+            <select id="locationFilter" aria-label="Filter by location">
+              <option value="All">All Locations</option>
+              <option value="Liwa Oasis">Liwa Oasis</option>
+              <option value="Madinat Zayed">Madinat Zayed</option>
+              <option value="Ghayathi">Ghayathi</option>
+              <option value="Al Mirfa">Al Mirfa</option>
+            </select>
+            <select id="priceFilter" aria-label="Filter by max price">
+              <option value="All">Any Price</option>
+              <option value="50">Up to AED 50</option>
+              <option value="100">Up to AED 100</option>
+              <option value="150">Up to AED 150</option>
+            </select>
+            <select id="availabilityFilter" aria-label="Filter by group status">
+              <option value="All">All Session States</option>
+              <option value="forming">Needs Guests to Unlock</option>
+              <option value="minimum_reached">Minimum Reached</option>
+              <option value="confirmed">Confirmed Sessions</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="exp-grid" id="discoverGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 & 4: EXPERIENCE DETAILS + GROUP BOOKING SYSTEM -->
+    <section id="view-detail" class="view">
+      <div class="container" id="detailContainer"></div>
+    </section>
+
+    <!-- PAGE 6: FARMER DASHBOARD -->
+    <section id="view-host" class="view">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="hostEyebrow">Host &amp; Farmer Demo Portal</div>
+            <h2 id="hostTitle">Farmer Dashboard</h2>
+          </div>
+          <p id="hostSub">Simulated farmer view: manage group requests, confirm sessions once minimum group size is met, and estimate potential gross value.</p>
+        </div>
+
+        <div class="stats-grid" id="hostStatsGrid"></div>
+
+        <div class="dashboard-grid">
+          <div>
+            <div class="detail-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                <div>
+                  <h3 style="font-family:Georgia,serif;color:var(--palm);margin:0;" id="hostManageTitle">Manage Group Sessions</h3>
+                  <small style="color:var(--muted);" id="hostManageSub">Confirm or decline once minimum group size is reached.</small>
+                </div>
+                <select id="hostFilterSelect" style="border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;background:var(--cream);"></select>
+              </div>
+              <div id="hostSessionsList"></div>
+            </div>
+
+            <div class="detail-card">
+              <h3 style="font-family:Georgia,serif;color:var(--palm);margin-bottom:4px;" id="createExpTitle">Create a New Experience</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;" id="createExpSub">Publish a demonstration farm or cultural session with custom group limits and optional farm products.</p>
+              <form id="createExpForm" class="form-grid">
+                <div class="form-row-2">
+                  <label class="field">Experience Title
+                    <input name="title" required maxlength="90" placeholder="e.g., Sunset Palm Grove & Khalas Tasting" />
+                  </label>
+                  <label class="field">Category
+                    <select name="category">
+                      <option>Date Farm Experiences</option>
+                      <option>Traditional Farming</option>
+                      <option>Local Food and Tasting</option>
+                      <option>Heritage and Crafts</option>
+                      <option>Local Community Experiences</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label class="field">Host / Farm Name (Demo)
+                    <input name="hostName" required maxlength="70" placeholder="e.g., Al Hayer Family Date Farm (Demo)" />
+                  </label>
+                  <label class="field">Location
+                    <select name="location">
+                      <option>Liwa Oasis</option>
+                      <option>Madinat Zayed</option>
+                      <option>Ghayathi</option>
+                      <option>Al Mirfa</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">What Visitors Will Experience
+                  <textarea name="description" rows="3" required maxlength="400" placeholder="Describe the guided walk, traditional practices, and hospitality..."></textarea>
+                </label>
+                <div class="form-row-2">
+                  <label class="field">Price per Visitor (AED)
+                    <input name="price" type="number" min="10" max="1000" value="45" required />
+                  </label>
+                  <label class="field">Duration
+                    <input name="duration" maxlength="30" value="60 mins" required />
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label class="field">Minimum Group Size
+                    <input name="minGroup" type="number" min="2" max="20" value="3" required />
+                  </label>
+                  <label class="field">Maximum Group Size
+                    <input name="maxGroup" type="number" min="2" max="30" value="6" required />
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label class="field">First Session Date
+                    <input name="firstDate" id="createFirstDate" type="date" required />
+                  </label>
+                  <label class="field">First Session Time
+                    <select name="firstTime">
+                      <option>9:30 AM</option>
+                      <option>11:00 AM</option>
+                      <option>4:30 PM</option>
+                      <option>5:30 PM</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label class="field">Experience Artwork Theme
+                    <select name="imagePreset">
+                      <option value="dates">Liwa Date Palm Grove</option>
+                      <option value="desert">Liwa Sand Dunes &amp; Oasis</option>
+                      <option value="coffee">Arabic Coffee &amp; Hospitality</option>
+                      <option value="crafts">Traditional Palm Weaving</option>
+                      <option value="farm">Oasis Agriculture &amp; Produce</option>
+                    </select>
+                  </label>
+                  <label class="field">Optional Product 1 (Name — AED)
+                    <input name="addon1" maxlength="60" value="2 kg Khalas Dates — 45" />
+                  </label>
+                </div>
+                <label class="field">Optional Product 2 (Name — AED)
+                  <input name="addon2" maxlength="60" value="500 g Sidr Honey — 75" />
+                </label>
+                <button type="submit" class="btn btn-primary" id="publishExpBtn">Publish Experience to Catalogue →</button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="calc-box">
+              <span class="demo-tag" style="margin-bottom:10px;" id="calcTag">Unpaid Reservation Estimator</span>
+              <h3 id="calcTitle">Potential Farm Revenue Calculator</h3>
+              <p style="font-size:12.5px;color:#cfe0d6;margin-bottom:14px;" id="calcSub">
+                Estimates potential gross value from unpaid session bookings and reserved farm-gate products (not money received).
+              </p>
+              <div class="form-grid" style="margin-bottom:14px;">
+                <label class="field" style="color:#f6efe2;">Select Session or Simulate
+                  <select id="calcSessionSelect" style="background:#fff;"></select>
+                </label>
+                <div class="form-row-2">
+                  <label class="field" style="color:#f6efe2;">Hosting Fee / Visitor (AED)
+                    <input type="number" id="calcPrice" min="0" value="40" />
+                  </label>
+                  <label class="field" style="color:#f6efe2;">Booked / Confirmed Visitors
+                    <input type="number" id="calcVisitors" min="0" value="5" />
+                  </label>
+                </div>
+                <label class="field" style="color:#f6efe2;">Reserved Product Value (AED)
+                  <input type="number" id="calcProductTotal" min="0" value="120" />
+                </label>
+              </div>
+              <div class="calc-row">
+                <span>Potential Hosting Fee Value (<span id="calcFormula">AED 40 × 5</span>)</span>
+                <strong id="calcSessionRev">AED 200</strong>
+              </div>
+              <div class="calc-row">
+                <span>Potential Reserved Product Value</span>
+                <strong id="calcProdRev">AED 120</strong>
+              </div>
+              <div class="calc-total">
+                <span>Potential Gross Value</span>
+                <strong id="calcGrossTotal">AED 320</strong>
+              </div>
+              <p style="font-size:11px;color:#bdd1c5;margin:10px 0 0;">
+                *Potential gross value only — unpaid reservations payable at the farm, not money received. Excludes farm expenses and any applicable fees.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: MY BOOKINGS -->
+    <section id="view-bookings" class="view">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" id="bookEyebrow">Visitor Schedule</div>
+            <h2 id="bookTitle">My Bookings &amp; Group Requests</h2>
+          </div>
+          <p id="bookSub">Track demo bookings saved in this browser, copy a snapshot invitation link, or cancel a request.</p>
+        </div>
+
+        <div class="detail-card" style="background:var(--gold-soft);border-color:#e4cfa3;margin-bottom:20px;">
+          <strong style="color:var(--palm);font-size:13px;" id="policyTitle">Prototype Cancellation &amp; Payment Policy:</strong>
+          <span style="font-size:12.5px;color:#5b4623;" id="policyBody">
+            No online payment is collected on this site. You may cancel a booking request free of charge while a group is forming or awaiting confirmation. If a cancellation drops a confirmed group below its minimum size, the farmer must reconfirm the smaller group.
+          </span>
+        </div>
+
+        <div id="myBookingsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand-title" style="color:#fff;">Liwa Local Sessions</div>
+        <div class="brand-sub" style="color:#a7bdb0;">Turn local farms &amp; skills into community income</div>
+        <p style="font-size:12px;color:#b8c9bf;max-width:460px;margin-top:10px;" id="footerStorageNote">
+          Built for Tatweer Hackathon 2026 — Track 2: Community. Invitation links show a session snapshot; each browser stores its bookings separately. Live multi-device booking sync is not enabled.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-outline btn-sm" data-nav="home" id="footHomeBtn">Home</button>
+        <button type="button" class="btn btn-outline btn-sm" data-nav="discover" id="footDiscBtn">Discover</button>
+        <button type="button" class="btn btn-outline btn-sm" data-nav="bookings" id="footBookBtn">My Bookings</button>
+        <button type="button" class="btn btn-outline btn-sm" data-nav="host" id="footHostBtn">Farmer Dashboard</button>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 Liwa Local Sessions · Prototype Demonstration · All hosts, farms &amp; sessions are illustrative examples.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="openBackendConfigModal()" style="background:none;border:1px solid rgba(255,255,255,0.28);color:#f2cb80;padding:5px 11px;border-radius:999px;font-size:11px;" id="backendStatusBtn">Backend Demo Status</button>
+        <button type="button" id="resetDemoBtn" style="background:none;border:1px solid rgba(255,255,255,0.25);color:#d7e0d9;padding:5px 11px;border-radius:999px;font-size:11px;">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+      <div id="bookingModalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    /* =====================================================================
+       1. SAFE STORAGE WRAPPER (WORKS ON file:///, GITHUB PAGES, AND VERCEL)
+       ===================================================================== */
+    const memoryFallbackStore = {};
+    const safeStore = {
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_) {
+          return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key) ? memoryFallbackStore[key] : null;
+        }
+      },
+      set(key, val) {
+        memoryFallbackStore[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (_) {}
+      },
+      remove(key) {
+        delete memoryFallbackStore[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (_) {}
+      },
+      getJson(key, fallback) {
+        try {
+          const raw = this.get(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+    };
+
+    /* =====================================================================
+       2. SECURITY & VALIDATION HELPERS
+       ===================================================================== */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayLocalISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isValidContact(raw) {
+      const val = String(raw || '').trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      const digits = val.replace(/\D/g, '');
+      const phoneOk = /^\+?[\d\s\-()]{8,20}$/.test(val) && digits.length >= 8 && digits.length <= 15;
+      return emailOk || phoneOk;
+    }
+
+    function maskContact(raw) {
+      const val = String(raw || '').trim();
+      if (val.includes('@')) {
+        const [user, domain] = val.split('@');
+        return `${user.slice(0, 1)}***@${domain}`;
+      }
+      const clean = val.replace(/\s+/g, '');
+      if (clean.length <= 5) return '***';
+      return `${clean.slice(0, 3)}****${clean.slice(-2)}`;
+    }
+
+    function uid(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    /* =====================================================================
+       3. BESPOKE AL DHAFRA VECTOR ARTWORKS (ZERO BROKEN EXTERNAL URLS)
+       ===================================================================== */
+    function svgDataUri(svg) {
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
+    }
+
+    const ARTWORKS = {
+      desert: svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f3c583"/>
+              <stop offset="52%" stop-color="#fae1b8"/>
+              <stop offset="100%" stop-color="#f6ebd6"/>
+            </linearGradient>
+            <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d8894c"/>
+              <stop offset="100%" stop-color="#b85d3b"/>
+            </linearGradient>
+            <linearGradient id="dune2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e7a667"/>
+              <stop offset="100%" stop-color="#c97443"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#sky)"/>
+          <circle cx="675" cy="145" r="54" fill="#fff3d6" opacity="0.85"/>
+          <path d="M0,330 Q210,235 440,320 T900,285 L900,560 L0,560 Z" fill="url(#dune2)"/>
+          <path d="M0,395 Q290,295 570,395 T900,360 L900,560 L0,560 Z" fill="url(#dune1)"/>
+          <path d="M0,460 Q250,415 540,468 T900,445 L900,560 L0,560 Z" fill="#9c492b"/>
+          <g transform="translate(145,235)" fill="#1d3b2f">
+            <rect x="22" y="45" width="10" height="95" rx="4"/>
+            <path d="M27,48 Q-12,24 -32,48 Q-6,44 27,54 Z"/>
+            <path d="M27,48 Q64,22 86,46 Q58,43 27,54 Z"/>
+            <path d="M27,44 Q-4,8 -22,22 Q2,25 27,48 Z"/>
+            <path d="M27,44 Q56,8 76,22 Q52,25 27,48 Z"/>
+            <circle cx="19" cy="58" r="5" fill="#c97a2b"/>
+            <circle cx="35" cy="58" r="5" fill="#c97a2b"/>
+          </g>
+          <g transform="translate(215,262) scale(0.78)" fill="#2c5443">
+            <rect x="22" y="45" width="10" height="95" rx="4"/>
+            <path d="M27,48 Q-12,24 -32,48 Q-6,44 27,54 Z"/>
+            <path d="M27,48 Q64,22 86,46 Q58,43 27,54 Z"/>
+            <path d="M27,44 Q-4,8 -22,22 Q2,25 27,48 Z"/>
+            <path d="M27,44 Q56,8 76,22 Q52,25 27,48 Z"/>
+          </g>
+        </svg>
+      `),
+      dates: svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bgDates" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d3b2f"/>
+              <stop offset="55%" stop-color="#2c5443"/>
+              <stop offset="100%" stop-color="#b6833c"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bgDates)"/>
+          <circle cx="720" cy="120" r="140" fill="#f3cf86" opacity="0.14"/>
+          <path d="M0,430 Q260,385 520,430 T900,410 L900,560 L0,560 Z" fill="#efe3cf" opacity="0.22"/>
+          <g transform="translate(260,115)">
+            <rect x="44" y="95" width="22" height="270" rx="10" fill="#6b4423"/>
+            <path d="M55,100 Q-40,45 -95,115 Q-25,102 55,115 Z" fill="#4f8a65"/>
+            <path d="M55,100 Q150,45 205,115 Q135,102 55,115 Z" fill="#4f8a65"/>
+            <path d="M55,92 Q-20,10 -70,45 Q-10,55 55,102 Z" fill="#6aa37d"/>
+            <path d="M55,92 Q130,10 180,45 Q120,55 55,102 Z" fill="#6aa37d"/>
+            <path d="M55,88 Q55,-5 55,-5 Q25,35 55,95 Z" fill="#82b893"/>
+            <ellipse cx="26" cy="136" rx="16" ry="26" fill="#d4882a"/>
+            <ellipse cx="84" cy="136" rx="16" ry="26" fill="#c77424"/>
+          </g>
+          <g transform="translate(540,175) scale(0.8)">
+            <rect x="44" y="95" width="22" height="270" rx="10" fill="#5c391d"/>
+            <path d="M55,100 Q-40,45 -95,115 Q-25,102 55,115 Z" fill="#3f7353"/>
+            <path d="M55,100 Q150,45 205,115 Q135,102 55,115 Z" fill="#3f7353"/>
+            <path d="M55,92 Q-20,10 -70,45 Q-10,55 55,102 Z" fill="#5b916f"/>
+            <path d="M55,92 Q130,10 180,45 Q120,55 55,102 Z" fill="#5b916f"/>
+            <ellipse cx="28" cy="134" rx="15" ry="24" fill="#d4882a"/>
+            <ellipse cx="82" cy="134" rx="15" ry="24" fill="#d4882a"/>
+          </g>
+        </svg>
+      `),
+      crafts: svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bgCraft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#efe3cf"/>
+              <stop offset="100%" stop-color="#dfcaa7"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bgCraft)"/>
+          <g transform="translate(450,280)">
+            <circle r="175" fill="#fbf7ef" stroke="#b6833c" stroke-width="6"/>
+            <circle r="138" fill="none" stroke="#1d3b2f" stroke-width="14" stroke-dasharray="22 14"/>
+            <circle r="98" fill="none" stroke="#b85d3b" stroke-width="14" stroke-dasharray="18 12"/>
+            <circle r="58" fill="#1d3b2f"/>
+            <polygon points="0,-34 10,-10 34,0 10,10 0,34 -10,10 -34,0 -10,-10" fill="#f3cf86"/>
+          </g>
+        </svg>
+      `),
+      coffee: svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bgCoffee" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2b1e16"/>
+              <stop offset="55%" stop-color="#5c3b24"/>
+              <stop offset="100%" stop-color="#b85d3b"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bgCoffee)"/>
+          <ellipse cx="450" cy="445" rx="260" ry="34" fill="#1a110c" opacity="0.5"/>
+          <g transform="translate(360,135)">
+            <path d="M55,95 C25,135 25,215 48,275 L122,275 C145,215 145,135 115,95 Z" fill="#e5b96b"/>
+            <path d="M62,55 L108,55 L115,95 L55,95 Z" fill="#c9933b"/>
+            <polygon points="85,22 98,55 72,55" fill="#f3cf86"/>
+            <path d="M122,125 Q188,80 205,48 Q165,98 128,150 Z" fill="#e5b96b"/>
+            <path d="M48,125 Q-8,125 -8,185 Q-8,240 46,240" fill="none" stroke="#c9933b" stroke-width="12"/>
+          </g>
+          <g transform="translate(535,340)">
+            <path d="M0,0 L64,0 L54,56 L10,56 Z" fill="#fbf7ef"/>
+            <rect x="4" y="16" width="56" height="8" fill="#b85d3b"/>
+          </g>
+        </svg>
+      `),
+      farm: svgDataUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bgFarm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dfece3"/>
+              <stop offset="100%" stop-color="#b9d4c2"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bgFarm)"/>
+          <path d="M0,310 Q320,275 640,315 T900,300 L900,560 L0,560 Z" fill="#2c5443"/>
+          <path d="M0,380 Q360,340 900,410 L900,560 L0,560 Z" fill="#1d3b2f"/>
+          <path d="M380,310 Q435,410 340,560 L445,560 Q510,410 430,310 Z" fill="#7fc4d6"/>
+          <g transform="translate(185,155)" fill="#1d3b2f">
+            <rect x="24" y="55" width="12" height="120" rx="5"/>
+            <path d="M30,58 Q-20,25 -45,58 Q-12,50 30,64 Z"/>
+            <path d="M30,58 Q80,25 105,58 Q72,50 30,64 Z"/>
+            <path d="M30,50 Q-5,8 -30,26 Q0,30 30,56 Z"/>
+            <path d="M30,50 Q65,8 90,26 Q60,30 30,56 Z"/>
+          </g>
+        </svg>
+      `)
+    };
+
+    /* =====================================================================
+       4. BILINGUAL (EN / AR) DICTIONARY
+       ===================================================================== */
+    let currentLang = 'en';
+
+    const I18N = {
+      en: {
+        langBtn: 'عربي',
+        topNotice: '<strong>Tatweer Hackathon 2026 Prototype:</strong> Illustrative Al Dhafra experiences and browser-stored demo bookings. No real payments, confirmed farm partnerships, or live multi-device booking sync.',
+        roleVisitorNotice: 'Active Role: <strong>Visitor Demo</strong> (Simulated role switch — no real login/authentication)',
+        roleFarmerNotice: 'Active Role: <strong>Farmer Demo</strong> (Simulated host controls — no real login/authentication)',
+        roleVisitorBtn: 'Visitor Demo',
+        roleFarmerBtn: 'Farmer Demo',
+        navHome: 'Home',
+        navDiscover: 'Discover Experiences',
+        navBookings: 'My Bookings',
+        navHost: 'Farmer Dashboard',
+        heroEyebrow: 'Community Track · Al Dhafra',
+        heroHeadline: 'Experience the <span>Real</span> Al Dhafra.',
+        heroSub: 'Discover local farms, meet the people behind them, and enjoy authentic experiences while supporting the local community.',
+        heroExplore: 'Explore Experiences →',
+        heroHost: 'Choose Your Path ↓',
+        journeyEyebrow: 'GET STARTED',
+        journeyTitle: 'Choose How You’d Like to Take Part',
+        journeySub: 'Discover authentic Al Dhafra experiences or share your local knowledge and welcome visitors.',
+        journeyVisitorKicker: 'VISITOR JOURNEY',
+        journeyVisitorTitle: 'Explore as a Visitor',
+        journeyVisitorDesc: 'Experience local farms, meet their hosts and discover authentic activities across Al Dhafra.',
+        journeyVisitorSteps: ['Discover local experiences.', 'Join a group and invite friends.', 'Reserve local products and track your booking.'],
+        journeyVisitorBtn: 'Explore Experiences →',
+        journeyFarmerKicker: 'FARMER JOURNEY',
+        journeyFarmerTitle: 'Host as a Farmer',
+        journeyFarmerDesc: 'Turn your farm, craft or local knowledge into memorable experiences for visitors.',
+        journeyFarmerSteps: ['Create your local experience.', 'Manage group requests and product reservations.', 'Confirm sessions and view potential earnings.'],
+        journeyFarmerBtn: 'Open Farmer Dashboard →',
+        heroFootnote: 'Group-based booking pools visitors together so local farmers host worthwhile groups instead of isolated single requests.',
+        heroCardTag: 'Featured Demo Session',
+        heroCardTitle: 'Discover a Traditional Date Farm',
+        heroCardMeta: 'AED 40 / visitor · Min 3, Max 5 visitors · Liwa Oasis',
+        heroCardBtn: 'View →',
+        howEyebrow: 'How Group Booking Works',
+        howTitle: 'Built around real farm schedules.',
+        howSub: 'Farmers only open their gates when a minimum group size is reached—making every session worthwhile.',
+        steps: [
+          ['Join or Start a Group', 'Pick an open session or request a new date. Optionally reserve fresh Khalas dates or Sidr honey for farm pickup.'],
+          ['Invite Friends to Unlock', 'Share a demo invitation snapshot. Each browser keeps its own copy, so bookings do not update across devices yet.'],
+          ['Host Confirms & You Visit', 'Once the minimum group is reached, the farmer reviews and confirms the session—earning hosting fees plus farm-gate orders.']
+        ],
+        featEyebrow: 'Illustrative Catalogue',
+        featTitle: 'Featured Al Dhafra Experiences',
+        featAllBtn: 'See all experiences →',
+        impactEyebrow: 'Community Impact',
+        impactTitle: 'Keeping tourism value inside Al Dhafra.',
+        impactSub: 'Designed to help local farms, artisans, and youth guides generate new income beyond peak festival weeks.',
+        discEyebrow: 'Explore Al Dhafra',
+        discTitle: 'Discover Local Experiences',
+        discSub: 'Filter by category, town, budget, or group status. All listings below are clearly labelled demonstration examples.',
+        searchPlaceholder: 'Search farm walks, crafts, hosts...',
+        allLocations: 'All Locations',
+        anyPrice: 'Any Price',
+        upTo50: 'Up to AED 50',
+        upTo100: 'Up to AED 100',
+        upTo150: 'Up to AED 150',
+        allStates: 'All Session States',
+        stateForming: 'Needs Guests to Unlock',
+        stateMin: 'Minimum Reached',
+        stateConfirmed: 'Confirmed Sessions',
+        hostEyebrow: 'Host & Farmer Demo Portal',
+        hostTitle: 'Farmer Dashboard',
+        hostSub: 'Simulated farmer view: manage group requests, confirm sessions once minimum group size is met, and estimate potential gross value.',
+        hostManageTitle: 'Manage Group Sessions',
+        hostManageSub: 'Confirm or decline once minimum group size is reached.',
+        createExpTitle: 'Create a New Experience',
+        createExpSub: 'Publish a demonstration farm or cultural session with custom group limits and optional farm products.',
+        publishExpBtn: 'Publish Experience to Catalogue →',
+        calcTag: 'Unpaid Reservation Estimator',
+        calcTitle: 'Potential Farm Revenue Calculator',
+        calcSub: 'Estimates potential gross value from unpaid session bookings and reserved farm-gate products (not money received).',
+        bookEyebrow: 'Visitor Schedule',
+        bookTitle: 'My Bookings & Group Requests',
+        bookSub: 'Track demo bookings saved in this browser, copy a snapshot invitation link, or cancel a request.',
+        policyTitle: 'Prototype Cancellation & Payment Policy:',
+        policyBody: 'No online payment is collected on this site. You may cancel a booking request free of charge while a group is forming or awaiting confirmation. If a cancellation drops a confirmed group below its minimum size, the farmer must reconfirm the smaller group.',
+        backBtn: '← Back to Experiences',
+        startNewGroupBtn: '+ Start a New Group',
+        joinGroupBtn: 'Join Group →',
+        copyLinkBtn: 'Copy Link',
+        cancelReqBtn: 'Cancel Request',
+        openSessionBtn: 'Open Session Page',
+        statusMap: {
+          forming: 'Forming Group',
+          minimum_reached: 'Minimum Reached · Awaiting Host',
+          reconfirm_required: 'Below Min · Farmer Reconfirmation Needed',
+          confirmed: 'Confirmed by Host',
+          declined: 'Declined by Host',
+          cancelled: 'Cancelled'
+        }
+      },
+      ar: {
+        langBtn: 'English',
+        topNotice: '<strong>نموذج أولي لهاكاثون تطوير 2026:</strong> تجارب توضيحية في الظفرة وحجوزات تجريبية محفوظة في المتصفح. لا توجد مدفوعات حقيقية أو شراكات مزارع مؤكدة أو مزامنة للحجوزات بين الأجهزة.',
+        roleVisitorNotice: 'الوضع الحالي: <strong>عرض الزائر التجريبي</strong> (تبديل أدوار محاكى — بدون تسجيل دخول حقيقي)',
+        roleFarmerNotice: 'الوضع الحالي: <strong>عرض المزارع التجريبي</strong> (لوحة تحكم محاكاة — بدون مصادقة حقيقية)',
+        roleVisitorBtn: 'عرض الزائر',
+        roleFarmerBtn: 'عرض المزارع',
+        navHome: 'الرئيسية',
+        navDiscover: 'استكشف التجارب',
+        navBookings: 'حجوزاتي',
+        navHost: 'لوحة المزارع',
+        heroEyebrow: 'مسار المجتمع · الظفرة',
+        heroHeadline: 'عِش تجربة <span>الظفرة</span> الحقيقية.',
+        heroSub: 'اكتشف المزارع المحلية، والتقِ بأصحابها، واستمتع بتجارب أصيلة تدعم اقتصاد المجتمع المحلي في ليوا والظفرة.',
+        heroExplore: 'استكشف التجارب ←',
+        heroHost: 'اختر مسارك ↓',
+        journeyEyebrow: 'ابدأ من هنا',
+        journeyTitle: 'اختر كيف تود المشاركة',
+        journeySub: 'اكتشف تجارب الظفرة الأصيلة أو شارك معرفتك المحلية واستضف الزوار.',
+        journeyVisitorKicker: 'مسار الزائر',
+        journeyVisitorTitle: 'استكشف كزائر',
+        journeyVisitorDesc: 'عِش تجربة المزارع المحلية، والتقِ بأصحابها، واكتشف الأنشطة الأصيلة في أنحاء الظفرة.',
+        journeyVisitorSteps: ['اكتشف التجارب المحلية.', 'انضم إلى مجموعة وادعُ أصدقاءك.', 'احجز المنتجات المحلية وتابع حجزك.'],
+        journeyVisitorBtn: 'استكشف التجارب ←',
+        journeyFarmerKicker: 'مسار المزارع',
+        journeyFarmerTitle: 'استضف كـمزارع',
+        journeyFarmerDesc: 'حوّل مزرعتك أو حرفتك أو معرفتك المحلية إلى تجارب لا تُنسى للزوار.',
+        journeyFarmerSteps: ['أنشئ تجربتك المحلية.', 'أدر طلبات المجموعات وحجوزات المنتجات.', 'أكّد الجلسات واطّلع على الأرباح المحتملة.'],
+        journeyFarmerBtn: 'افتح لوحة المزارع ←',
+        heroFootnote: 'يجمع الحجز الجماعي الزوار المهتمين معاً ليتمكن المزارع من استضافة مجموعة مجدية بدلاً من الطلبات الفردية المتفرقة.',
+        heroCardTag: 'جلسة تجريبية مميزة',
+        heroCardTitle: 'اكتشف مزرعة نخيل تقليدية',
+        heroCardMeta: '40 درهم / زائر · الحد الأدنى 3 والأقصى 5 زوار · واحة ليوا',
+        heroCardBtn: 'عرض ←',
+        howEyebrow: 'كيف يعمل الحجز الجماعي',
+        howTitle: 'مصمم ليناسب وقت المزارع.',
+        howSub: 'يؤكد المزارع الجلسة فقط عند اكتمال الحد الأدنى للمجموعة لضمان جدوى الاستضافة.',
+        steps: [
+          ['انضم لمجموعة أو ابدأ مجموعة جديدة', 'اختر جلسة متاحة أو اقترح موعداً جديداً، واحجز منتجات المزرعة مسبقاً للاستلام عند الزيارة.'],
+          ['ادعُ أصدقاءك لإكمال العدد', 'شارك رابط دعوة تجريبياً يعرض لقطة من المجموعة. يحتفظ كل متصفح بنسخته، ولا تتم مزامنة الحجوزات بين الأجهزة حالياً.'],
+          ['تأكيد المزارع والزيارة', 'عند بلوغ الحد الأدنى، يراجع المزارع الطلب ويؤكده ليحقق دخلاً إضافياً من الاستضافة والمنتجات.']
+        ],
+        featEyebrow: 'دليل تجريبي توضيحي',
+        featTitle: 'تجارب مختارة في الظفرة',
+        featAllBtn: 'عرض جميع التجارب ←',
+        impactEyebrow: 'الأثر المجتمعي',
+        impactTitle: 'إبقاء عوائد السياحة داخل الظفرة.',
+        impactSub: 'منصة تهدف لتمكين المزارع والأسر المنتجة والمرشدين الشباب من تحقيق دخل مستدام طوال العام.',
+        discEyebrow: 'استكشف الظفرة',
+        discTitle: 'التجارب المحلية المتاحة',
+        discSub: 'تصفية حسب الفئة أو المدينة أو السعر أو حالة المجموعة. جميع البيانات المعروضة أمثلة تجريبية.',
+        searchPlaceholder: 'ابحث عن جولات المزارع والحرف والمضيفين...',
+        allLocations: 'جميع المواقع',
+        anyPrice: 'جميع الأسعار',
+        upTo50: 'حتى 50 درهم',
+        upTo100: 'حتى 100 درهم',
+        upTo150: 'حتى 150 درهم',
+        allStates: 'جميع حالات الجلسات',
+        stateForming: 'بحاجة لزوار لاكتمال العدد',
+        stateMin: 'اكتمل الحد الأدنى',
+        stateConfirmed: 'جلسات مؤكدة',
+        hostEyebrow: 'بوابة المزارع والمضيف (وضع تجريبي)',
+        hostTitle: 'لوحة تحكم المزارع',
+        hostSub: 'عرض تجريبي للمزارع: إدارة طلبات المجموعات، تأكيد الجلسات عند بلوغ الحد الأدنى، وحساب القيمة الإجمالية المحتملة.',
+        hostManageTitle: 'إدارة طلبات المجموعات',
+        hostManageSub: 'تأكيد أو رفض الجلسة عند بلوغ الحد الأدنى للزوار.',
+        createExpTitle: 'إضافة تجربة جديدة',
+        createExpSub: 'انشر جلسة مزرعة أو نشاطاً تراثياً جديداً مع تحديد سعة المجموعة والمنتجات الاختيارية.',
+        publishExpBtn: 'نشر التجربة في الدليل ←',
+        calcTag: 'حاسبة تقديرية للحجوزات غير المدفوعة',
+        calcTitle: 'حاسبة العائد المحتمل للمزارع',
+        calcSub: 'تقدّر القيمة الإجمالية المحتملة من رسوم الجلسات والمنتجات المحجوزة مسبقاً (وليست مبالغ مستلمة بعد).',
+        bookEyebrow: 'جدول الزائر',
+        bookTitle: 'حجوزاتي وطلبات المجموعات',
+        bookSub: 'تابع الحجوزات التجريبية المحفوظة في هذا المتصفح، وانسخ رابط دعوة يعرض لقطة من المجموعة، أو ألغِ الطلب.',
+        policyTitle: 'سياسة الإلغاء والدفع في النموذج التجريبي:',
+        policyBody: 'لا يتم تحصيل أي مدفوعات إلكترونية في هذا الموقع. يمكنك إلغاء طلب الحجز مجاناً أثناء تشكيل المجموعة أو انتظار التأكيد. إذا أدى الإلغاء إلى انخفاض المجموعة المؤكدة عن الحد الأدنى، يُطلب من المزارع إعادة تأكيد المجموعة الأصغر.',
+        backBtn: '→ العودة إلى التجارب',
+        startNewGroupBtn: '+ ابدأ مجموعة جديدة',
+        joinGroupBtn: 'انضم للمجموعة ←',
+        copyLinkBtn: 'نسخ الرابط',
+        cancelReqBtn: 'إلغاء الطلب',
+        openSessionBtn: 'فتح صفحة الجلسة',
+        statusMap: {
+          forming: 'قيد تجميع المجموعة',
+          minimum_reached: 'اكتمل الحد الأدنى · بانتظار المزارع',
+          reconfirm_required: 'أقل من الحد الأدنى · يتطلب إعادة تأكيد المزارع',
+          confirmed: 'مؤكدة من المزارع',
+          declined: 'مرفوضة من المزارع',
+          cancelled: 'ملغاة'
+        }
+      }
+    };
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.en[key] ?? key;
+    }
+
+    function statusLabel(status) {
+      return t('statusMap')[status] || status;
+    }
+
+    /* =====================================================================
+       5. INITIAL DEMONSTRATION DATA
+       ===================================================================== */
+    const INITIAL_EXPERIENCES = [
+      {
+        id: 1,
+        title: 'Discover a Traditional Date Farm',
+        category: 'Date Farm Experiences',
+        hostName: 'Al Bateen Family Date Farm (Demo Host)',
+        hostBio: 'Illustrative family-run palm grove in Liwa showcasing traditional Khalas and Dabbas cultivation and seasonal harvest practices.',
+        location: 'Liwa Oasis',
+        duration: '45 mins',
+        price: 40,
+        minGroup: 3,
+        maxGroup: 5,
+        artKey: 'dates',
+        highlights: [
+          'Guided walk through shaded date palm rows and traditional falaj irrigation channels',
+          'Hands-on explanation of palm pollination, seasonal care, and harvesting',
+          'Fresh tasting of three regional date varieties with Arabic gahwa',
+          'Designated guest majlis zone only; exact farm pin shared after host confirmation'
+        ],
+        addons: [
+          { id: 'a1', name: '2 kg Khalas Dates (Farm Pack)', price: 45 },
+          { id: 'a2', name: '500 g Raw Sidr Honey', price: 75 },
+          { id: 'a3', name: 'Date Syrup (Dibs) Bottle 350 ml', price: 30 }
+        ],
+        sessions: [
+          {
+            id: 's101',
+            dateTime: 'Sat, 19 Dec · 9:30 AM',
+            joined: 2,
+            status: 'forming',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_1', bookingId: 'seed_bk_1', name: 'Sara A. (Demo Visitor)', maskedContact: '050****11', guests: 1, addons: [{ name: '2 kg Khalas Dates (Farm Pack)', qty: 1, price: 45 }] },
+              { memberId: 'mem_seed_2', bookingId: 'seed_bk_2', name: 'Omar K. (Demo Visitor)', maskedContact: '055****22', guests: 1, addons: [] }
+            ]
+          },
+          {
+            id: 's102',
+            dateTime: 'Sun, 20 Dec · 4:15 PM',
+            joined: 3,
+            status: 'minimum_reached',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_3', bookingId: 'seed_bk_3', name: 'Rashid M. (Demo Visitor)', maskedContact: '050****33', guests: 2, addons: [{ name: '500 g Raw Sidr Honey', qty: 1, price: 75 }] },
+              { memberId: 'mem_seed_4', bookingId: 'seed_bk_4', name: 'Fatima H. (Demo Visitor)', maskedContact: '056****44', guests: 1, addons: [{ name: '2 kg Khalas Dates (Farm Pack)', qty: 1, price: 45 }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Khoos Palm-Frond Weaving Workshop',
+        category: 'Heritage and Crafts',
+        hostName: 'Umm Saeed Craft Majlis (Demo Host)',
+        hostBio: 'Illustrative artisan workshop preserving traditional Emirati palm-leaf braiding techniques passed across generations in Madinat Zayed.',
+        location: 'Madinat Zayed',
+        duration: '75 mins',
+        price: 65,
+        minGroup: 3,
+        maxGroup: 6,
+        artKey: 'crafts',
+        highlights: [
+          'Learn how dried palm fronds are sorted, dyed with natural pigments, and woven',
+          'Weave your own small traditional coaster or basket keepsake to take home',
+          'Hosted in an accessible family courtyard with a bilingual youth co-host'
+        ],
+        addons: [
+          { id: 'b1', name: 'Handwoven Palm Bread Basket', price: 70 },
+          { id: 'b2', name: 'Set of 4 Woven Table Mats', price: 55 }
+        ],
+        sessions: [
+          {
+            id: 's201',
+            dateTime: 'Sat, 19 Dec · 4:00 PM',
+            joined: 2,
+            status: 'forming',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_5', bookingId: 'seed_bk_5', name: 'Noura S. (Demo Visitor)', maskedContact: '050****55', guests: 2, addons: [{ name: 'Handwoven Palm Bread Basket', qty: 1, price: 70 }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Emirati Gahwa Roasting & Desert Hospitality',
+        category: 'Local Food and Tasting',
+        hostName: 'Al Dhafra Roastery & Majlis (Demo Host)',
+        hostBio: 'Illustrative community host sharing green coffee bean roasting over embers, cardamom grinding, and traditional serving etiquette.',
+        location: 'Liwa Oasis',
+        duration: '60 mins',
+        price: 55,
+        minGroup: 4,
+        maxGroup: 8,
+        artKey: 'coffee',
+        highlights: [
+          'Live roasting of Arabica beans with crushed cardamom and saffron',
+          'Tasting paired with homemade regag bread, date paste, and local honey',
+          'Sedan-accessible desert edge majlis with sunset dune views'
+        ],
+        addons: [
+          { id: 'c1', name: '500 g Spiced Emirati Gahwa Blend', price: 50 },
+          { id: 'c2', name: '500 g Sidr Honey Jar', price: 75 }
+        ],
+        sessions: [
+          {
+            id: 's301',
+            dateTime: 'Fri, 18 Dec · 5:00 PM',
+            joined: 4,
+            status: 'confirmed',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_6', bookingId: 'seed_bk_6', name: 'Khalid B. (Demo Visitor)', maskedContact: '052****66', guests: 2, addons: [{ name: '500 g Spiced Emirati Gahwa Blend', qty: 1, price: 50 }] },
+              { memberId: 'mem_seed_7', bookingId: 'seed_bk_7', name: 'Layla T. (Demo Visitor)', maskedContact: '054****77', guests: 2, addons: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Oasis Irrigation & Desert Farming Walk',
+        category: 'Traditional Farming',
+        hostName: 'Ghayathi Oasis Growers (Demo Host)',
+        hostBio: 'Illustrative cooperative farm demonstrating sustainable desert soil care, native crops, and seasonal produce harvesting.',
+        location: 'Ghayathi',
+        duration: '60 mins',
+        price: 50,
+        minGroup: 3,
+        maxGroup: 6,
+        artKey: 'farm',
+        highlights: [
+          'See how desert farms conserve groundwater and grow seasonal vegetables',
+          'Harvest fresh herbs and seasonal produce straight from the bed',
+          'Includes youth co-host translation and farm-gate produce stand'
+        ],
+        addons: [
+          { id: 'd1', name: 'Seasonal Oasis Produce Box (3 kg)', price: 40 },
+          { id: 'd2', name: '2 kg Khalas Dates', price: 45 }
+        ],
+        sessions: [
+          {
+            id: 's401',
+            dateTime: 'Sun, 20 Dec · 9:00 AM',
+            joined: 1,
+            status: 'forming',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_8', bookingId: 'seed_bk_8', name: 'Hessa R. (Demo Visitor)', maskedContact: '050****88', guests: 1, addons: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Youth-Led Liwa Dune & Heritage Story Walk',
+        category: 'Local Community Experiences',
+        hostName: 'Liwa Young Guides Collective (Demo Host)',
+        hostBio: 'Illustrative community initiative training young Al Dhafra residents to guide visitors through local history, stargazing, and desert ecology.',
+        location: 'Liwa Oasis',
+        duration: '90 mins',
+        price: 80,
+        minGroup: 3,
+        maxGroup: 6,
+        artKey: 'desert',
+        highlights: [
+          'Guided late-afternoon ridge walk led by a local Al Dhafra youth host',
+          'Stories of historic Liwa oasis settlements and desert navigation',
+          '100% of session fees stay directly with the local youth guide'
+        ],
+        addons: [
+          { id: 'e1', name: 'Local Trail Snack & Date Pack', price: 25 }
+        ],
+        sessions: [
+          {
+            id: 's501',
+            dateTime: 'Sat, 19 Dec · 4:30 PM',
+            joined: 2,
+            status: 'forming',
+            allowLateJoin: false,
+            members: [
+              { memberId: 'mem_seed_9', bookingId: 'seed_bk_9', name: 'Tariq M. (Demo Visitor)', maskedContact: '055****99', guests: 2, addons: [{ name: 'Local Trail Snack & Date Pack', qty: 2, price: 25 }] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       6. STATE & SCHEMA SANITIZER
+       ===================================================================== */
+    const STORAGE_KEY_EXP = 'lls_experiences_v3';
+    const STORAGE_KEY_BOOKINGS = 'lls_bookings_v3';
+    const STORAGE_KEY_BACKEND = 'lls_supabase_cfg_v1';
+
+    function sanitizeExperiences(list) {
+      if (!Array.isArray(list) || !list.length) {
+        return JSON.parse(JSON.stringify(INITIAL_EXPERIENCES));
+      }
+      return list.map((exp, i) => ({
+        id: Number(exp.id) || (i + 1),
+        title: String(exp.title || 'Local Experience'),
+        category: String(exp.category || 'Date Farm Experiences'),
+        hostName: String(exp.hostName || 'Demo Host'),
+        hostBio: String(exp.hostBio || ''),
+        location: String(exp.location || 'Liwa Oasis'),
+        duration: String(exp.duration || '60 mins'),
+        price: Math.max(1, Number(exp.price) || 40),
+        minGroup: Math.max(2, Number(exp.minGroup) || 3),
+        maxGroup: Math.max(2, Number(exp.maxGroup) || 5),
+        artKey: ARTWORKS[exp.artKey] ? exp.artKey : 'dates',
+        highlights: Array.isArray(exp.highlights) ? exp.highlights : [],
+        addons: Array.isArray(exp.addons) ? exp.addons : [],
+        sessions: Array.isArray(exp.sessions) ? exp.sessions.map(s => ({
+          id: String(s.id || uid('s')),
+          dateTime: String(s.dateTime || 'Upcoming Session'),
+          joined: Math.max(0, Number(s.joined) || 0),
+          status: String(s.status || 'forming'),
+          allowLateJoin: !!s.allowLateJoin,
+          members: Array.isArray(s.members) ? s.members : []
+        })) : []
+      }));
+    }
+
+    let experiences = sanitizeExperiences(safeStore.getJson(STORAGE_KEY_EXP, null));
+    let myBookings = Array.isArray(safeStore.getJson(STORAGE_KEY_BOOKINGS, [])) ? safeStore.getJson(STORAGE_KEY_BOOKINGS, []) : [];
+    let backendConfig = safeStore.getJson(STORAGE_KEY_BACKEND, null);
+
+    let demoRole = 'visitor';
+    let activeView = 'home';
+    let selectedExpId = 1;
+    let highlightedSessionId = null;
+    let openedFromInvite = false;
+    let activeCategory = 'All';
+
+    const $ = (id) => document.getElementById(id);
+
+    function getArtwork(exp) {
+      return ARTWORKS[exp.artKey] || ARTWORKS.dates;
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function syncBookingStatusesFromSessions() {
+      myBookings.forEach(b => {
+        if (b.status === 'cancelled') return;
+        const exp = experiences.find(e => e.id === b.expId);
+        const session = exp ? exp.sessions.find(s => s.id === b.sessionId) : null;
+        if (session) {
+          b.status = session.status;
+          b.dateTime = session.dateTime;
+        }
+      });
+    }
+
+    async function pushToOptionalSupabase() {
+      if (!backendConfig || !backendConfig.url || !backendConfig.anonKey) return;
+      try {
+        await fetch(`${backendConfig.url.replace(/\/$/, '')}/rest/v1/lls_shared_state`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': backendConfig.anonKey,
+            'Authorization': `Bearer ${backendConfig.anonKey}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ id: 'default_room', payload: { experiences }, updated_at: new Date().toISOString() })
+        });
+      } catch (_) {}
+    }
+
+    function saveState() {
+      syncBookingStatusesFromSessions();
+      safeStore.set(STORAGE_KEY_EXP, JSON.stringify(experiences));
+      safeStore.set(STORAGE_KEY_BOOKINGS, JSON.stringify(myBookings));
+      updateNavAndCounts();
+      pushToOptionalSupabase();
+    }
+
+    /* =====================================================================
+       7. SNAPSHOT INVITATION LINKS & CLIPBOARD
+       ===================================================================== */
+    function encodeInvitePayload(exp, session) {
+      const compact = {
+        e: {
+          id: exp.id,
+          title: exp.title,
+          category: exp.category,
+          hostName: exp.hostName,
+          hostBio: exp.hostBio,
+          location: exp.location,
+          duration: exp.duration,
+          price: exp.price,
+          minGroup: exp.minGroup,
+          maxGroup: exp.maxGroup,
+          artKey: exp.artKey || 'dates',
+          addons: exp.addons || []
+        },
+        s: {
+          id: session.id,
+          dateTime: session.dateTime,
+          joined: session.joined,
+          status: session.status,
+          allowLateJoin: !!session.allowLateJoin
+        }
+      };
+      const json = JSON.stringify(compact);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeInvitePayload(encoded) {
+      try {
+        const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function buildInviteUrl(exp, session) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const token = encodeInvitePayload(exp, session);
+      return `${base}?exp=${encodeURIComponent(exp.id)}&session=${encodeURIComponent(session.id)}&invite=${token}`;
+    }
+
+    function hydrateFromInviteParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.has('exp')) return false;
+
+      const rawInvite = params.get('invite');
+      if (rawInvite) {
+        const decoded = decodeInvitePayload(rawInvite);
+        if (decoded && decoded.e && decoded.s) {
+          let exp = experiences.find(x => String(x.id) === String(decoded.e.id));
+          if (!exp) {
+            exp = {
+              id: Number(decoded.e.id) || Date.now(),
+              title: String(decoded.e.title || 'Shared Local Session'),
+              category: String(decoded.e.category || 'Date Farm Experiences'),
+              hostName: String(decoded.e.hostName || 'Demo Host'),
+              hostBio: String(decoded.e.hostBio || 'Shared via invitation link.'),
+              location: String(decoded.e.location || 'Liwa Oasis'),
+              duration: String(decoded.e.duration || '60 mins'),
+              price: Math.max(1, Number(decoded.e.price) || 40),
+              minGroup: Math.max(2, Number(decoded.e.minGroup) || 3),
+              maxGroup: Math.max(2, Number(decoded.e.maxGroup) || 5),
+              artKey: ARTWORKS[decoded.e.artKey] ? decoded.e.artKey : 'dates',
+              highlights: [String(decoded.e.hostBio || 'Shared group experience in Al Dhafra.')],
+              addons: Array.isArray(decoded.e.addons) ? decoded.e.addons : [],
+              sessions: []
+            };
+            experiences.unshift(exp);
+          }
+          let sess = exp.sessions.find(s => String(s.id) === String(decoded.s.id));
+          if (!sess) {
+            sess = {
+              id: String(decoded.s.id),
+              dateTime: String(decoded.s.dateTime || 'Upcoming Session'),
+              joined: Math.max(0, Number(decoded.s.joined) || 1),
+              status: ['forming', 'minimum_reached', 'confirmed', 'reconfirm_required', 'declined', 'cancelled'].includes(decoded.s.status)
+                ? decoded.s.status
+                : 'forming',
+              allowLateJoin: !!decoded.s.allowLateJoin,
+              members: [
+                {
+                  memberId: uid('mem_shared'),
+                  bookingId: 'shared_external',
+                  name: `Invited Group (${Number(decoded.s.joined) || 1} guest${Number(decoded.s.joined) > 1 ? 's' : ''})`,
+                  maskedContact: 'via link',
+                  guests: Math.max(1, Number(decoded.s.joined) || 1),
+                  addons: []
+                }
+              ]
+            };
+            exp.sessions.unshift(sess);
+          }
+          saveState();
+        }
+      }
+
+      openedFromInvite = true;
+      selectedExpId = Number(params.get('exp')) || experiences[0].id;
+      highlightedSessionId = params.get('session') || null;
+      return true;
+    }
+
+    function copyText(text) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(currentLang === 'ar' ? 'تم نسخ رابط الدعوة!' : 'Invitation link copied!');
+        } catch (_) {
+          showToast(currentLang === 'ar' ? 'حدد الرابط وانسخه يدوياً.' : 'Select the link box to copy.');
+        }
+        ta.remove();
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(currentLang === 'ar' ? 'تم نسخ رابط الدعوة!' : 'Invitation link copied!'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    /* =====================================================================
+       8. ROLE & LANGUAGE MANAGEMENT
+       ===================================================================== */
+    function scrollToJourneySection() {
+      const section = $('choose-path');
+      if (!section) return;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function setDemoRole(role, targetView = null) {
+      demoRole = role;
+      $('roleVisitorBtn').classList.toggle('active', role === 'visitor');
+      $('roleFarmerBtn').classList.toggle('active', role === 'farmer');
+      applyLanguageText();
+      updateNavAndCounts();
+      if (targetView) switchView(targetView);
+      else if (role === 'farmer') switchView('host');
+      else if (activeView === 'host') switchView('home');
+      else switchView(activeView);
+      showToast(role === 'farmer'
+        ? (currentLang === 'ar' ? 'تم التبديل إلى عرض المزارع التجريبي.' : 'Switched to Farmer Demo.')
+        : (currentLang === 'ar' ? 'تم التبديل إلى عرض الزائر التجريبي.' : 'Switched to Visitor Demo.'));
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      applyLanguageText();
+      updateNavAndCounts();
+      switchView(activeView);
+    }
+
+    function applyLanguageText() {
+      $('langToggleBtn').textContent = t('langBtn');
+      $('topNotice').innerHTML = t('topNotice');
+      $('roleNoticeText').innerHTML = demoRole === 'farmer' ? t('roleFarmerNotice') : t('roleVisitorNotice');
+      $('roleVisitorBtn').textContent = t('roleVisitorBtn');
+      $('roleFarmerBtn').textContent = t('roleFarmerBtn');
+
+      $('heroEyebrow').textContent = t('heroEyebrow');
+      $('heroHeadline').innerHTML = t('heroHeadline');
+      $('heroSub').textContent = t('heroSub');
+      $('heroExploreBtn').textContent = t('heroExplore');
+      $('heroHostBtn').textContent = t('heroHost');
+      $('heroFootnote').textContent = t('heroFootnote');
+
+      $('journeyEyebrow').textContent = t('journeyEyebrow');
+      $('journeyTitle').textContent = t('journeyTitle');
+      $('journeySub').textContent = t('journeySub');
+      $('journeyVisitorKicker').textContent = t('journeyVisitorKicker');
+      $('journeyVisitorTitle').textContent = t('journeyVisitorTitle');
+      $('journeyVisitorDesc').textContent = t('journeyVisitorDesc');
+      $('journeyVisitorSteps').innerHTML = t('journeyVisitorSteps').map((step, idx) => `
+        <li><span class="journey-step-num">${idx + 1}</span><span>${escapeHtml(step)}</span></li>`).join('');
+      $('journeyVisitorBtn').textContent = t('journeyVisitorBtn');
+      $('journeyFarmerKicker').textContent = t('journeyFarmerKicker');
+      $('journeyFarmerTitle').textContent = t('journeyFarmerTitle');
+      $('journeyFarmerDesc').textContent = t('journeyFarmerDesc');
+      $('journeyFarmerSteps').innerHTML = t('journeyFarmerSteps').map((step, idx) => `
+        <li><span class="journey-step-num">${idx + 1}</span><span>${escapeHtml(step)}</span></li>`).join('');
+      $('journeyFarmerBtn').textContent = t('journeyFarmerBtn');
+      $('heroCardTag').textContent = t('heroCardTag');
+      $('heroCardTitle').textContent = t('heroCardTitle');
+      $('heroCardMeta').textContent = t('heroCardMeta');
+      $('heroCardBtn').textContent = t('heroCardBtn');
+
+      $('howEyebrow').textContent = t('howEyebrow');
+      $('howTitle').textContent = t('howTitle');
+      $('howSub').textContent = t('howSub');
+      $('stepsGrid').innerHTML = t('steps').map((st, idx) => `
+        <div class="step-card">
+          <div class="step-num">${idx + 1}</div>
+          <h3>${escapeHtml(st[0])}</h3>
+          <p>${escapeHtml(st[1])}</p>
+        </div>`).join('');
+
+      $('featEyebrow').textContent = t('featEyebrow');
+      $('featTitle').textContent = t('featTitle');
+      $('featAllBtn').textContent = t('featAllBtn');
+
+      $('impactEyebrow').textContent = t('impactEyebrow');
+      $('impactTitle').textContent = t('impactTitle');
+      $('impactSub').textContent = t('impactSub');
+
+      $('benefitsGrid').innerHTML = currentLang === 'ar' ? `
+        <div class="benefit-box palm-box">
+          <h3>للمزارعين والمضيفين المحليين</h3>
+          <ul class="benefit-list">
+            <li><span>✓</span><span>تحقيق دخل إضافي مباشر من المزارع والمهارات التراثية القائمة.</span></li>
+            <li><span>✓</span><span>تحديد حد أدنى للمجموعة يضمن جدوى الوقت والاستعداد.</span></li>
+            <li><span>✓</span><span>بيع التمور والعسل والحرف مباشرة للزوار دون وسطاء.</span></li>
+            <li><span>✓</span><span>تحكم كامل بالمواعيد وسعة المجموعة والموافقة النهائية.</span></li>
+          </ul>
+        </div>
+        <div class="benefit-box">
+          <h3>للزوار والعائلات</h3>
+          <ul class="benefit-list">
+            <li><span>✓</span><span>زيارة مزارع وورش حقيقية في الظفرة والتعرف على أهلها.</span></li>
+            <li><span>✓</span><span>أسعار مناسبة للفرد بفضل تجميع الزوار في جلسات مشتركة.</span></li>
+            <li><span>✓</span><span>حجز المنتجات الطازجة مسبقاً واستلامها في نهاية الزيارة.</span></li>
+            <li><span>✓</span><span>متابعة واضحة لحالة المجموعة من الطلب حتى تأكيد المزارع.</span></li>
+          </ul>
+        </div>` : `
+        <div class="benefit-box palm-box">
+          <h3>For Local Farmers &amp; Hosts</h3>
+          <ul class="benefit-list">
+            <li><span>✓</span><span>Earn direct hosting income from existing farms, skills, and heritage knowledge.</span></li>
+            <li><span>✓</span><span>Minimum group thresholds ensure visits are worth your time and preparation.</span></li>
+            <li><span>✓</span><span>Sell fresh dates, honey, and crafts directly to guests with zero retail middlemen.</span></li>
+            <li><span>✓</span><span>Full control over dates, guest limits, public visitor zones, and final approval.</span></li>
+          </ul>
+        </div>
+        <div class="benefit-box">
+          <h3>For Visitors</h3>
+          <ul class="benefit-list">
+            <li><span>✓</span><span>Step inside real Al Dhafra farms and artisan workshops instead of generic tourist stops.</span></li>
+            <li><span>✓</span><span>Affordable per-person pricing made possible by pooling small visitor groups together.</span></li>
+            <li><span>✓</span><span>Reserve authentic farm products in advance to collect fresh at the end of your visit.</span></li>
+            <li><span>✓</span><span>Clear group status tracking from initial request to host confirmation.</span></li>
+          </ul>
+        </div>`;
+
+      $('discEyebrow').textContent = t('discEyebrow');
+      $('discTitle').textContent = t('discTitle');
+      $('discSub').textContent = t('discSub');
+      $('searchQuery').placeholder = t('searchPlaceholder');
+
+      $('locationFilter').options[0].text = t('allLocations');
+      $('priceFilter').options[0].text = t('anyPrice');
+      $('priceFilter').options[1].text = t('upTo50');
+      $('priceFilter').options[2].text = t('upTo100');
+      $('priceFilter').options[3].text = t('upTo150');
+      $('availabilityFilter').options[0].text = t('allStates');
+      $('availabilityFilter').options[1].text = t('stateForming');
+      $('availabilityFilter').options[2].text = t('stateMin');
+      $('availabilityFilter').options[3].text = t('stateConfirmed');
+
+      $('hostEyebrow').textContent = t('hostEyebrow');
+      $('hostTitle').textContent = t('hostTitle');
+      $('hostSub').textContent = t('hostSub');
+      $('hostManageTitle').textContent = t('hostManageTitle');
+      $('hostManageSub').textContent = t('hostManageSub');
+      $('createExpTitle').textContent = t('createExpTitle');
+      $('createExpSub').textContent = t('createExpSub');
+      $('publishExpBtn').textContent = t('publishExpBtn');
+      $('calcTag').textContent = t('calcTag');
+      $('calcTitle').textContent = t('calcTitle');
+      $('calcSub').textContent = t('calcSub');
+
+      $('bookEyebrow').textContent = t('bookEyebrow');
+      $('bookTitle').textContent = t('bookTitle');
+      $('bookSub').textContent = t('bookSub');
+      $('policyTitle').textContent = t('policyTitle');
+      $('policyBody').textContent = t('policyBody');
+
+      $('footHomeBtn').textContent = t('navHome');
+      $('footDiscBtn').textContent = t('navDiscover');
+      $('footBookBtn').textContent = t('navBookings');
+      $('footHostBtn').textContent = t('navHost');
+      $('backendStatusBtn').textContent = currentLang === 'ar' ? 'حالة الاتصال التجريبي' : 'Backend Demo Status';
+
+      const isBackendConfigured = !!(backendConfig && backendConfig.url && backendConfig.anonKey);
+      $('footerStorageNote').textContent = currentLang === 'ar'
+        ? (isBackendConfigured
+          ? 'نموذج أولي لهاكاثون تطوير 2026 — مسار المجتمع. تم إعداد إرسال نسخة من البيانات إلى Supabase، لكن المزامنة المشتركة للحجوزات بين الأجهزة غير مفعّلة. روابط الدعوة لقطات ثابتة، وتبقى تغييرات كل متصفح محلية.'
+          : 'نموذج أولي لهاكاثون تطوير 2026 — مسار المجتمع. روابط الدعوة تعرض لقطة من الجلسة، ويحفظ كل متصفح حجوزاته بشكل منفصل. المزامنة المباشرة للحجوزات بين الأجهزة غير مفعّلة.')
+        : (isBackendConfigured
+          ? 'Built for Tatweer Hackathon 2026 — Track 2: Community. A data snapshot can be sent to Supabase, but shared multi-device booking sync is not implemented. Invitation links remain fixed snapshots and each browser keeps its own changes.'
+          : 'Built for Tatweer Hackathon 2026 — Track 2: Community. Invitation links show a session snapshot, and each browser stores its bookings separately. Live multi-device booking sync is not enabled.');
+    }
+
+    function updateNavAndCounts() {
+      const activeUserBookings = myBookings.filter(b => b.status !== 'cancelled').length;
+      let pendingHost = 0;
+      experiences.forEach(exp => {
+        exp.sessions.forEach(s => {
+          if (s.status === 'minimum_reached' || s.status === 'reconfirm_required') pendingHost++;
+        });
+      });
+
+      const tabsHtml = demoRole === 'farmer'
+        ? `
+          <button type="button" class="nav-tab ${activeView === 'host' ? 'active' : ''}" data-nav="host">${escapeHtml(t('navHost'))} <span class="pill-count">${pendingHost}</span></button>
+          <button type="button" class="nav-tab ${activeView === 'discover' ? 'active' : ''}" data-nav="discover">${escapeHtml(t('navDiscover'))}</button>
+          <button type="button" class="nav-tab ${activeView === 'home' ? 'active' : ''}" data-nav="home">${escapeHtml(t('navHome'))}</button>`
+        : `
+          <button type="button" class="nav-tab ${activeView === 'home' ? 'active' : ''}" data-nav="home">${escapeHtml(t('navHome'))}</button>
+          <button type="button" class="nav-tab ${activeView === 'discover' ? 'active' : ''}" data-nav="discover">${escapeHtml(t('navDiscover'))}</button>
+          <button type="button" class="nav-tab ${activeView === 'bookings' ? 'active' : ''}" data-nav="bookings">${escapeHtml(t('navBookings'))} <span class="pill-count">${activeUserBookings}</span></button>`;
+
+      $('navTabs').innerHTML = tabsHtml;
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = $(`view-${viewName}`);
+      if (target) target.classList.add('active');
+      updateNavAndCounts();
+      $('navTabs').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'home') renderFeatured();
+      if (viewName === 'discover') renderDiscover();
+      if (viewName === 'detail') renderDetail(selectedExpId);
+      if (viewName === 'host') renderHostDashboard();
+      if (viewName === 'bookings') renderMyBookings();
+    }
+
+    /* =====================================================================
+       9. RENDER: CARDS & DISCOVER
+       ===================================================================== */
+    const CATEGORIES = [
+      'All',
+      'Date Farm Experiences',
+      'Traditional Farming',
+      'Local Food and Tasting',
+      'Heritage and Crafts',
+      'Local Community Experiences'
+    ];
+
+    function renderCategoryChips() {
+      $('categoryChips').innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="chip ${activeCategory === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
+          ${cat === 'All' ? (currentLang === 'ar' ? 'جميع التجارب' : 'All Experiences') : escapeHtml(cat)}
+        </button>`).join('');
+    }
+
+    function renderExperienceCard(exp) {
+      const activeSessions = exp.sessions.filter(s => s.status !== 'declined' && s.status !== 'cancelled');
+      const primarySession = activeSessions[0] || exp.sessions[0];
+      const joined = primarySession ? primarySession.joined : 0;
+      const pct = Math.min(100, Math.round((joined / exp.maxGroup) * 100));
+      const remainingToMin = Math.max(0, exp.minGroup - joined);
+      const remainingSeats = Math.max(0, exp.maxGroup - joined);
+
+      let meterText = `${joined} / ${exp.maxGroup}`;
+      if (primarySession) {
+        if (primarySession.status === 'confirmed') meterText += currentLang === 'ar' ? ' · مؤكدة' : ' · Confirmed';
+        else if (primarySession.status === 'reconfirm_required') meterText += currentLang === 'ar' ? ' · إعادة تأكيد' : ' · Reconfirm Needed';
+        else if (remainingToMin > 0) meterText += currentLang === 'ar' ? ` · متبقي ${remainingToMin} لاكتمال الحد` : ` · ${remainingToMin} more to unlock`;
+        else if (remainingSeats > 0) meterText += currentLang === 'ar' ? ` · اكتمل الحد (${remainingSeats} متبقي)` : ` · Min met (${remainingSeats} left)`;
+        else meterText += currentLang === 'ar' ? ' · مكتملة' : ' · Full';
+      }
+
+      return `
+        <article class="exp-card">
+          <div class="exp-img-wrap">
+            <img src="${getArtwork(exp)}" alt="${escapeHtml(exp.title)}" />
+            <span class="demo-tag">${currentLang === 'ar' ? 'عرض تجريبي' : 'Demo Listing'}</span>
+            <span class="exp-cat-pill">${escapeHtml(exp.category)}</span>
+          </div>
+          <div class="exp-body">
+            <div class="exp-meta-line">
+              <span>📍 ${escapeHtml(exp.location)}</span>
+              <span>⏱ ${escapeHtml(exp.duration)}</span>
+            </div>
+            <h3>${escapeHtml(exp.title)}</h3>
+            <div class="exp-host-line">${currentLang === 'ar' ? 'المضيف:' : 'Hosted by'} <strong>${escapeHtml(exp.hostName)}</strong></div>
+            <div class="group-meter">
+              <div class="meter-top">
+                <span>${primarySession ? escapeHtml(primarySession.dateTime) : 'Open Request'}</span>
+                <span style="color:var(--terracotta);">${escapeHtml(meterText)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${joined >= exp.minGroup ? 'terracotta' : ''}" style="width:${pct}%"></div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+                ${currentLang === 'ar'
+                  ? `الحد الأدنى ${exp.minGroup} · الأقصى ${exp.maxGroup} · ${activeSessions.length} جلسة نشطة`
+                  : `Min ${exp.minGroup} · Max ${exp.maxGroup} · ${activeSessions.length} active session${activeSessions.length === 1 ? '' : 's'}`}
+              </div>
+            </div>
+            <div class="exp-footer">
+              <div class="price-tag">
+                <strong>AED ${exp.price}</strong>
+                <span>${currentLang === 'ar' ? 'للزائر الواحد' : 'per visitor'}</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openExperience(${Number(exp.id)})">
+                ${currentLang === 'ar' ? 'عرض التجربة ←' : 'View Experience →'}
+              </button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderFeatured() {
+      $('featuredGrid').innerHTML = experiences.slice(0, 3).map(renderExperienceCard).join('');
+    }
+
+    function renderDiscover() {
+      renderCategoryChips();
+      const q = $('searchQuery').value.trim().toLowerCase();
+      const loc = $('locationFilter').value;
+      const maxPrice = $('priceFilter').value;
+      const avail = $('availabilityFilter').value;
+
+      const list = experiences.filter(exp => {
+        if (activeCategory !== 'All' && exp.category !== activeCategory) return false;
+        if (loc !== 'All' && exp.location !== loc) return false;
+        if (maxPrice !== 'All' && exp.price > Number(maxPrice)) return false;
+        if (avail !== 'All' && !exp.sessions.some(s => s.status === avail)) return false;
+        if (q && ![exp.title, exp.category, exp.hostName, exp.location, exp.hostBio].join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = $('discoverGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:20px;padding:42px;text-align:center;color:var(--muted);">
+          <strong style="color:var(--palm);display:block;font-size:16px;margin-bottom:6px;">${currentLang === 'ar' ? 'لا توجد تجارب مطابقة' : 'No matching experiences found'}</strong>
+          ${currentLang === 'ar' ? 'جرّب إزالة أحد الفلاتر لعرض جميع التجارب.' : 'Try clearing one of your filters or start a new session from any experience page.'}
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(renderExperienceCard).join('');
+    }
+
+    /* =====================================================================
+       10. RENDER: EXPERIENCE DETAILS & GROUP BOOKING
+       ===================================================================== */
+    function openExperience(expId, sessionId = null) {
+      selectedExpId = Number(expId);
+      highlightedSessionId = sessionId;
+      switchView('detail');
+    }
+
+    function renderDetail(expId) {
+      const exp = experiences.find(e => e.id === Number(expId)) || experiences[0];
+      selectedExpId = exp.id;
+      const isLocalFile = window.location.protocol === 'file:';
+
+      $('detailContainer').innerHTML = `
+        <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-outline btn-sm" data-nav="discover">${escapeHtml(t('backBtn'))}</button>
+          <span class="demo-tag">${currentLang === 'ar' ? 'بيانات مضيف وجلسات توضيحية' : 'Illustrative Host & Session Data'}</span>
+        </div>
+
+        ${openedFromInvite ? `
+          <div class="detail-card" style="background:var(--gold-soft);border-color:#e4cfa3;padding:14px 18px;">
+            <strong style="color:var(--palm);font-size:13px;">${currentLang === 'ar' ? 'تم فتح رابط دعوة مشترك:' : 'Shared Invitation Link Opened:'}</strong>
+            <span style="font-size:12.5px;color:#5b4623;">
+              ${currentLang === 'ar'
+                ? 'يعرض هذا الرابط لقطة من المجموعة وقت إنشائه. أي انضمام أو تغيير على هذا الجهاز يُحفظ هنا فقط، ولن يحدّث الأجهزة الأخرى أو جهاز مُرسل الدعوة.'
+                : 'This link shows a snapshot of the group when it was created. Any join or change on this device is saved here only; it will not update the sender’s device or other browsers.'}
+            </span>
+          </div>` : ''}
+
+        <div class="detail-layout">
+          <div>
+            <img class="detail-hero-img" src="${getArtwork(exp)}" alt="${escapeHtml(exp.title)}" />
+
+            <div class="detail-card">
+              <div class="eyebrow">${escapeHtml(exp.category)}</div>
+              <h1 style="font-family:Georgia,serif;font-size:clamp(26px,3.4vw,38px);color:var(--palm);margin:10px 0 12px;">${escapeHtml(exp.title)}</h1>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px;">
+                <span>📍 <strong>${escapeHtml(exp.location)}</strong></span>
+                <span>⏱ <strong>${escapeHtml(exp.duration)}</strong></span>
+                <span>👥 <strong>Min ${exp.minGroup} · Max ${exp.maxGroup}</strong></span>
+                <span>💵 <strong>AED ${exp.price}</strong></span>
+              </div>
+              <p style="font-size:14px;color:var(--ink);">${escapeHtml(exp.hostBio)}</p>
+
+              <h3 style="font-family:Georgia,serif;color:var(--palm);font-size:17.5px;margin:18px 0 10px;">
+                ${currentLang === 'ar' ? 'ماذا تتضمن التجربة' : 'What Visitors Will Experience'}
+              </h3>
+              <ul class="benefit-list" style="color:var(--ink);">
+                ${exp.highlights.map(h => `<li><span style="color:var(--terracotta);font-weight:800;">✦</span><span>${escapeHtml(h)}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="detail-card">
+              <h3 style="font-family:Georgia,serif;color:var(--palm);font-size:17.5px;margin-bottom:6px;">
+                ${currentLang === 'ar' ? 'منتجات المزرعة الاختيارية (حجز مسبق بدون دفع إلكتروني)' : 'Optional Farm Products (Unpaid Farm-Gate Reservations)'}
+              </h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+                ${currentLang === 'ar' ? 'احجز المنتجات المحلية عند الانضمام للجلسة واستلمها مباشرة من المزرعة.' : 'Reserve local products when joining a session. No online payment is taken—items are collected and settled at the farm.'}
+              </p>
+              ${exp.addons.length ? exp.addons.map(a => `
+                <div class="addon-item">
+                  <div>
+                    <strong style="font-size:13.5px;color:var(--palm);">${escapeHtml(a.name)}</strong>
+                    <small style="display:block;color:var(--muted);font-size:11.5px;">AED ${a.price}</small>
+                  </div>
+                  <strong style="color:var(--terracotta);">AED ${a.price}</strong>
+                </div>`).join('') : '<p style="font-size:13px;color:var(--muted);">No optional add-ons listed.</p>'}
+            </div>
+          </div>
+
+          <div>
+            <div class="detail-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <div>
+                  <h3 style="font-family:Georgia,serif;color:var(--palm);font-size:20px;margin:0;">
+                    ${currentLang === 'ar' ? 'الجلسات الجماعية المتاحة' : 'Group Sessions'}
+                  </h3>
+                  <small style="color:var(--muted);">
+                    ${currentLang === 'ar' ? 'انضم لمجموعة قائمة أو اقترح موعداً جديداً' : 'Join an active group or start a new date pool'}
+                  </small>
+                </div>
+                <button type="button" class="btn btn-terracotta btn-sm" onclick="openStartGroupModal(${Number(exp.id)})">${escapeHtml(t('startNewGroupBtn'))}</button>
+              </div>
+
+              ${exp.sessions.map(s => {
+                const seatsLeft = Math.max(0, exp.maxGroup - s.joined);
+                const toMin = Math.max(0, exp.minGroup - s.joined);
+                const pct = Math.min(100, Math.round((s.joined / exp.maxGroup) * 100));
+                const isFull = s.joined >= exp.maxGroup;
+                const isClosed = s.status === 'declined' || s.status === 'cancelled';
+                const lockedAfterConfirm = s.status === 'confirmed' && !s.allowLateJoin;
+                const canJoin = !isFull && !isClosed && !lockedAfterConfirm;
+                const userJoinedThis = myBookings.some(b => b.sessionId === s.id && b.status !== 'cancelled');
+                const inviteUrl = buildInviteUrl(exp, s);
+                const waText = encodeURIComponent(`${currentLang === 'ar' ? 'دعوة تجريبية: يعرض الرابط لقطة من المجموعة فقط، ولا تتم مزامنة الحجوزات بين الأجهزة.' : 'DEMO INVITATION: This link shows a group snapshot only. Bookings do not sync between devices yet.'}\n${currentLang === 'ar' ? 'انضم إلى مجموعتي' : 'Join my group'} for "${exp.title}" in ${exp.location} (${s.dateTime})! ${s.joined} of ${exp.maxGroup} places filled. Link: ${inviteUrl}`);
+
+                let joinBtnLabel = t('joinGroupBtn');
+                if (isClosed) joinBtnLabel = currentLang === 'ar' ? 'غير متاحة' : 'Unavailable';
+                else if (isFull) joinBtnLabel = currentLang === 'ar' ? 'مكتملة' : 'Group Full';
+                else if (lockedAfterConfirm) joinBtnLabel = currentLang === 'ar' ? 'مؤكدة ومغلقة' : 'Confirmed · Closed';
+
+                return `
+                  <div class="session-row ${highlightedSessionId === s.id ? 'highlighted' : ''}">
+                    <div class="session-row-top">
+                      <div>
+                        <strong style="font-size:14px;color:var(--palm);display:block;">📅 ${escapeHtml(s.dateTime)}</strong>
+                        <small style="color:var(--muted);">
+                          ${s.joined} / ${exp.maxGroup} · ${seatsLeft} ${currentLang === 'ar' ? 'مقاعد متبقية' : `seat${seatsLeft === 1 ? '' : 's'} remaining`}
+                        </small>
+                      </div>
+                      <span class="status-badge status-${escapeHtml(s.status)}">${escapeHtml(statusLabel(s.status))}</span>
+                    </div>
+
+                    <div class="progress-track" style="margin-bottom:10px;">
+                      <div class="progress-fill ${s.joined >= exp.minGroup ? 'terracotta' : ''}" style="width:${pct}%"></div>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                      <small style="color:var(--muted);">
+                        ${lockedAfterConfirm
+                          ? (currentLang === 'ar' ? 'أكد المزارع هذه المجموعة.' : 'Host confirmed this group (late joins disabled).')
+                          : toMin > 0
+                            ? (currentLang === 'ar' ? `متبقي <strong>${toMin}</strong> لبلوغ الحد الأدنى (${exp.minGroup})` : `Needs <strong>${toMin} more</strong> to reach min (${exp.minGroup})`)
+                            : (currentLang === 'ar' ? `اكتمل الحد الأدنى (${exp.minGroup})!` : `Minimum group (${exp.minGroup}) reached!`)}
+                      </small>
+                      <button type="button" class="btn btn-primary btn-sm" ${canJoin ? '' : 'disabled'} onclick="openJoinModal(${Number(exp.id)}, '${escapeHtml(s.id)}')">
+                        ${escapeHtml(joinBtnLabel)}
+                      </button>
+                    </div>
+
+                    ${(!isClosed && !lockedAfterConfirm && seatsLeft > 0) ? `
+                      <div class="invite-banner">
+                        <div style="font-size:12px;font-weight:700;color:var(--palm);">
+                          ${userJoinedThis ? '🎉 ' : ''}${s.joined} of ${exp.maxGroup} places filled. Invite ${seatsLeft} friend${seatsLeft === 1 ? '' : 's'} to complete your group!
+                        </div>
+                        <div class="invite-link-box">
+                          <input type="text" readonly value="${escapeHtml(inviteUrl)}" aria-label="Shareable invitation link" />
+                          <button type="button" class="btn btn-outline btn-sm" data-copy-url="${escapeHtml(inviteUrl)}">${escapeHtml(t('copyLinkBtn'))}</button>
+                          <a class="btn btn-primary btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
+                        </div>
+                        <div class="invite-sync-notice" role="note">
+                          ${currentLang === 'ar'
+                            ? '<strong>رابط تجريبي وليس مجموعة مباشرة:</strong> يتضمن الرابط عدد المشاركين وقت إنشائه. الحجوزات من جهاز آخر لا تحدّث هذا العدد هنا. عند تغيّر العدد، انسخ رابطاً جديداً؛ الروابط السابقة لا تتحدّث تلقائياً.'
+                            : '<strong>Demo snapshot, not a live shared group:</strong> The link captures the participant count when created. A booking on another device will not update this count here. Copy and share a new link after the count changes; old links do not refresh automatically.'}
+                        </div>
+                        ${isLocalFile ? `<small style="display:block;color:#7a5c28;margin-top:6px;font-size:11px;">Local file mode: host on GitHub Pages / Vercel for clickable HTTPS links on phones.</small>` : ''}
+                      </div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    /* =====================================================================
+       11. MODALS: JOIN GROUP & START NEW GROUP
+       ===================================================================== */
+    function openJoinModal(expId, sessionId) {
+      const exp = experiences.find(e => e.id === Number(expId));
+      const session = exp.sessions.find(s => s.id === sessionId);
+      if (!session) return;
+
+      if (session.status === 'confirmed' && !session.allowLateJoin) {
+        showToast('Host has closed additional bookings for this confirmed session.');
+        return;
+      }
+
+      const maxAddable = Math.max(0, exp.maxGroup - session.joined);
+      if (maxAddable <= 0) {
+        showToast('This group session has reached maximum capacity.');
+        return;
+      }
+
+      const addonQuantities = {};
+      exp.addons.forEach(a => { addonQuantities[a.id] = 0; });
+
+      function updateModalTotals() {
+        const guests = Math.min(maxAddable, Math.max(1, Number($('joinGuestsInput').value || 1)));
+        const sessionCost = guests * exp.price;
+        let addonCost = 0;
+        exp.addons.forEach(a => { addonCost += (addonQuantities[a.id] || 0) * a.price; });
+        $('modalSessionSubtotal').textContent = `AED ${sessionCost}`;
+        $('modalAddonSubtotal').textContent = `AED ${addonCost}`;
+        $('modalGrandTotal').textContent = `AED ${sessionCost + addonCost}`;
+      }
+
+      $('bookingModalContent').innerHTML = `
+        <div class="eyebrow">${currentLang === 'ar' ? 'الانضمام إلى الجلسة' : 'Join Group Session'}</div>
+        <h2 id="bookingModalTitle" style="font-family:Georgia,serif;color:var(--palm);margin:8px 0 4px;">${escapeHtml(exp.title)}</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          📅 ${escapeHtml(session.dateTime)} · <strong>${session.joined} / ${exp.maxGroup}</strong> (${maxAddable} ${currentLang === 'ar' ? 'مقاعد متاحة' : 'seats left'})
+        </p>
+
+        <form id="joinSessionForm" class="form-grid">
+          <div class="form-row-2">
+            <label class="field">${currentLang === 'ar' ? 'الاسم أو اللقب' : 'Your Name or Nickname'}
+              <input name="visitorName" required maxlength="60" placeholder="e.g., Visitor A" />
+            </label>
+            <label class="field">${currentLang === 'ar' ? `عدد الزوار (الحد الأقصى ${maxAddable})` : `Number of Visitors (Max ${maxAddable})`}
+              <input id="joinGuestsInput" name="guests" type="number" min="1" max="${maxAddable}" value="1" required />
+            </label>
+          </div>
+          <label class="field">${currentLang === 'ar' ? 'رقم الهاتف أو البريد الإلكتروني' : 'Phone or Email (Demo Validation)'}
+            <input name="contact" required maxlength="80" placeholder="e.g., +971 50 000 0000 or demo@example.com" />
+          </label>
+
+          <div>
+            <strong style="font-size:12px;color:var(--palm);display:block;margin-bottom:8px;">
+              ${currentLang === 'ar' ? 'منتجات المزرعة الاختيارية (الدفع عند الاستلام في المزرعة)' : 'Optional Farm Product Reservations (Unpaid — Collect at Farm)'}
+            </strong>
+            ${exp.addons.map(a => `
+              <div class="addon-item">
+                <div>
+                  <strong style="font-size:13px;color:var(--palm);">${escapeHtml(a.name)}</strong>
+                  <small style="display:block;color:var(--muted);font-size:11px;">AED ${a.price}</small>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" data-addon-dec="${escapeHtml(a.id)}">−</button>
+                  <strong id="qty-${escapeHtml(a.id)}" style="min-width:18px;text-align:center;font-size:13px;">0</strong>
+                  <button type="button" data-addon-inc="${escapeHtml(a.id)}">+</button>
+                </div>
+              </div>`).join('')}
+          </div>
+
+          <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span>${currentLang === 'ar' ? 'رسوم الجلسة' : 'Potential Hosting Fee'} (<span id="modalSessionSubtotal">AED ${exp.price}</span>)</span>
+              <span style="color:var(--muted);">${currentLang === 'ar' ? 'غير مدفوع' : 'Unpaid reservation'}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>${currentLang === 'ar' ? 'المنتجات المحجوزة' : 'Reserved Products'} (<span id="modalAddonSubtotal">AED 0</span>)</span>
+              <span style="color:var(--muted);">${currentLang === 'ar' ? 'استلام من المزرعة' : 'Farm pickup'}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-weight:800;color:var(--palm);font-size:15px;">
+              <span>${currentLang === 'ar' ? 'الإجمالي التقديري' : 'Combined Potential Total'}</span>
+              <span id="modalGrandTotal">AED ${exp.price}</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">${currentLang === 'ar' ? 'إرسال طلب الانضمام ←' : 'Submit Group Request →'}</button>
+        </form>`;
+
+      $('bookingModal').classList.add('show');
+      $('joinGuestsInput').addEventListener('input', updateModalTotals);
+
+      exp.addons.forEach(a => {
+        document.querySelector(`[data-addon-dec="${a.id}"]`).onclick = () => {
+          addonQuantities[a.id] = Math.max(0, addonQuantities[a.id] - 1);
+          $(`qty-${a.id}`).textContent = addonQuantities[a.id];
+          updateModalTotals();
+        };
+        document.querySelector(`[data-addon-inc="${a.id}"]`).onclick = () => {
+          addonQuantities[a.id] = Math.min(10, addonQuantities[a.id] + 1);
+          $(`qty-${a.id}`).textContent = addonQuantities[a.id];
+          updateModalTotals();
+        };
+      });
+
+      $('joinSessionForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const guests = Number(fd.get('guests'));
+        const visitorName = String(fd.get('visitorName') || '').trim();
+        const rawContact = String(fd.get('contact') || '').trim();
+
+        if (!visitorName) {
+          showToast('Please enter your name or nickname.');
+          return;
+        }
+        if (!isValidContact(rawContact)) {
+          showToast('Please enter a valid phone number (8+ digits) or email address.');
+          return;
+        }
+        if (guests < 1 || session.joined + guests > exp.maxGroup) {
+          showToast(`Cannot exceed maximum capacity (${exp.maxGroup} visitors).`);
+          return;
+        }
+
+        const selectedAddons = exp.addons
+          .filter(a => addonQuantities[a.id] > 0)
+          .map(a => ({ name: a.name, qty: addonQuantities[a.id], price: a.price }));
+
+        const bookingId = uid('bk');
+        const memberId = uid('mem');
+        const masked = maskContact(rawContact);
+
+        session.joined += guests;
+        session.members.push({
+          memberId,
+          bookingId,
+          name: visitorName,
+          maskedContact: masked,
+          guests,
+          addons: selectedAddons
+        });
+
+        if ((session.status === 'forming' || session.status === 'reconfirm_required') && session.joined >= exp.minGroup) {
+          session.status = 'minimum_reached';
+        }
+
+        const addonTotal = selectedAddons.reduce((sum, x) => sum + x.qty * x.price, 0);
+        myBookings.unshift({
+          bookingId,
+          memberId,
+          expId: exp.id,
+          expTitle: exp.title,
+          location: exp.location,
+          sessionId: session.id,
+          dateTime: session.dateTime,
+          visitorName,
+          maskedContact: masked,
+          guests,
+          pricePerPerson: exp.price,
+          addons: selectedAddons,
+          estimatedTotal: guests * exp.price + addonTotal,
+          status: session.status
+        });
+
+        highlightedSessionId = session.id;
+        saveState();
+        closeModal();
+        renderDetail(exp.id);
+        showToast(session.status === 'minimum_reached'
+          ? 'Minimum group reached! Switch to Farmer Demo to confirm.'
+          : 'Joined this demo group on this device. The invitation link is a snapshot; other devices will not update.');
+      };
+    }
+
+    function openStartGroupModal(expId) {
+      const exp = experiences.find(e => e.id === Number(expId));
+      const todayIso = getTodayLocalISO();
+      const addonQuantities = {};
+      exp.addons.forEach(a => { addonQuantities[a.id] = 0; });
+
+      function updateNewGroupTotals() {
+        const guests = Math.min(exp.maxGroup, Math.max(1, Number($('newGroupGuests').value || 1)));
+        const sessionCost = guests * exp.price;
+        let addonCost = 0;
+        exp.addons.forEach(a => { addonCost += (addonQuantities[a.id] || 0) * a.price; });
+        $('newGroupTotal').textContent = `AED ${sessionCost + addonCost}`;
+      }
+
+      $('bookingModalContent').innerHTML = `
+        <div class="eyebrow">${currentLang === 'ar' ? 'بدء مجموعة جديدة' : 'Start a New Group Pool'}</div>
+        <h2 id="bookingModalTitle" style="font-family:Georgia,serif;color:var(--palm);margin:8px 0 4px;">${escapeHtml(exp.title)}</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          ${currentLang === 'ar'
+            ? `اختر التاريخ والوقت المفضل. الحد الأدنى لتأكيد المجموعة هو <strong>${exp.minGroup} زوار</strong>.`
+            : `Pick a future date and time. Other visitors can join your group until the minimum of <strong>${exp.minGroup} visitors</strong> is reached.`}
+        </p>
+
+        <form id="startGroupForm" class="form-grid">
+          <div class="form-row-2">
+            <label class="field">${currentLang === 'ar' ? 'التاريخ المفضل' : 'Preferred Date'}
+              <input name="prefDate" type="date" min="${todayIso}" value="${todayIso}" required />
+            </label>
+            <label class="field">${currentLang === 'ar' ? 'الوقت المفضل' : 'Preferred Time Slot'}
+              <select name="prefTime">
+                <option>9:30 AM</option>
+                <option>11:00 AM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">${currentLang === 'ar' ? 'الاسم أو اللقب' : 'Your Name or Nickname'}
+              <input name="visitorName" required maxlength="60" placeholder="e.g., Visitor A" />
+            </label>
+            <label class="field">${currentLang === 'ar' ? `عدد الزوار (الحد الأقصى ${exp.maxGroup})` : `Visitors in Your Party (Max ${exp.maxGroup})`}
+              <input id="newGroupGuests" name="guests" type="number" min="1" max="${exp.maxGroup}" value="1" required />
+            </label>
+          </div>
+          <label class="field">${currentLang === 'ar' ? 'رقم الهاتف أو البريد الإلكتروني' : 'Phone or Email (Demo Validation)'}
+            <input name="contact" required maxlength="80" placeholder="e.g., +971 50 000 0000 or demo@example.com" />
+          </label>
+
+          <div>
+            <strong style="font-size:12px;color:var(--palm);display:block;margin-bottom:8px;">
+              ${currentLang === 'ar' ? 'منتجات المزرعة الاختيارية' : 'Optional Farm Product Reservations'}
+            </strong>
+            ${exp.addons.map(a => `
+              <div class="addon-item">
+                <div>
+                  <strong style="font-size:13px;color:var(--palm);">${escapeHtml(a.name)}</strong>
+                  <small style="display:block;color:var(--muted);font-size:11px;">AED ${a.price}</small>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" data-ng-dec="${escapeHtml(a.id)}">−</button>
+                  <strong id="ng-qty-${escapeHtml(a.id)}" style="min-width:18px;text-align:center;font-size:13px;">0</strong>
+                  <button type="button" data-ng-inc="${escapeHtml(a.id)}">+</button>
+                </div>
+              </div>`).join('')}
+          </div>
+
+          <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;font-weight:800;color:var(--palm);">
+            <span>${currentLang === 'ar' ? 'الإجمالي التقديري' : 'Combined Potential Total'}</span>
+            <span id="newGroupTotal">AED ${exp.price}</span>
+          </div>
+
+          <button type="submit" class="btn btn-terracotta">${currentLang === 'ar' ? 'إنشاء الجلسة الجماعية ←' : 'Create New Group Session →'}</button>
+        </form>`;
+
+      $('bookingModal').classList.add('show');
+      $('newGroupGuests').addEventListener('input', updateNewGroupTotals);
+
+      exp.addons.forEach(a => {
+        document.querySelector(`[data-ng-dec="${a.id}"]`).onclick = () => {
+          addonQuantities[a.id] = Math.max(0, addonQuantities[a.id] - 1);
+          $(`ng-qty-${a.id}`).textContent = addonQuantities[a.id];
+          updateNewGroupTotals();
+        };
+        document.querySelector(`[data-ng-inc="${a.id}"]`).onclick = () => {
+          addonQuantities[a.id] = Math.min(10, addonQuantities[a.id] + 1);
+          $(`ng-qty-${a.id}`).textContent = addonQuantities[a.id];
+          updateNewGroupTotals();
+        };
+      });
+
+      $('startGroupForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const rawDate = String(fd.get('prefDate') || '');
+        if (!rawDate || rawDate < getTodayLocalISO()) {
+          showToast('Past dates are not allowed. Choose today or a future date.');
+          return;
+        }
+        const guests = Number(fd.get('guests'));
+        if (guests < 1 || guests > exp.maxGroup) {
+          showToast(`Group size must be between 1 and ${exp.maxGroup}.`);
+          return;
+        }
+        const visitorName = String(fd.get('visitorName') || '').trim();
+        const rawContact = String(fd.get('contact') || '').trim();
+        if (!visitorName || !isValidContact(rawContact)) {
+          showToast('Please enter a valid name and phone number or email.');
+          return;
+        }
+
+        const dateObj = new Date(rawDate + 'T00:00:00');
+        const formattedDate = isNaN(dateObj) ? rawDate : dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        const slotLabel = `${formattedDate} · ${String(fd.get('prefTime') || '9:30 AM')}`;
+
+        const selectedAddons = exp.addons
+          .filter(a => addonQuantities[a.id] > 0)
+          .map(a => ({ name: a.name, qty: addonQuantities[a.id], price: a.price }));
+
+        const newSessionId = uid('s');
+        const bookingId = uid('bk');
+        const memberId = uid('mem');
+        const masked = maskContact(rawContact);
+        const initialStatus = guests >= exp.minGroup ? 'minimum_reached' : 'forming';
+
+        exp.sessions.unshift({
+          id: newSessionId,
+          dateTime: slotLabel,
+          joined: guests,
+          status: initialStatus,
+          allowLateJoin: false,
+          members: [{
+            memberId,
+            bookingId,
+            name: visitorName,
+            maskedContact: masked,
+            guests,
+            addons: selectedAddons
+          }]
+        });
+
+        const addonTotal = selectedAddons.reduce((sum, x) => sum + x.qty * x.price, 0);
+        myBookings.unshift({
+          bookingId,
+          memberId,
+          expId: exp.id,
+          expTitle: exp.title,
+          location: exp.location,
+          sessionId: newSessionId,
+          dateTime: slotLabel,
+          visitorName,
+          maskedContact: masked,
+          guests,
+          pricePerPerson: exp.price,
+          addons: selectedAddons,
+          estimatedTotal: guests * exp.price + addonTotal,
+          status: initialStatus
+        });
+
+        highlightedSessionId = newSessionId;
+        saveState();
+        closeModal();
+        renderDetail(exp.id);
+        showToast(currentLang === 'ar' ? 'تم إنشاء مجموعة تجريبية جديدة. رابط الدعوة يعرض لقطة فقط ولا تتم مزامنة الأجهزة.' : 'New demo group created. The invitation link is a snapshot; devices do not sync.');
+      };
+    }
+
+    function closeModal() {
+      $('bookingModal').classList.remove('show');
+    }
+
+    /* =====================================================================
+       12. FARMER DASHBOARD
+       ===================================================================== */
+    function renderHostDashboard() {
+      $('createFirstDate').min = getTodayLocalISO();
+      if (!$('createFirstDate').value) $('createFirstDate').value = getTodayLocalISO();
+
+      let totalSessions = 0;
+      let totalVisitors = 0;
+      let pendingConfirmations = 0;
+
+      experiences.forEach(exp => {
+        exp.sessions.forEach(s => {
+          if (s.status !== 'declined' && s.status !== 'cancelled') {
+            totalSessions++;
+            totalVisitors += s.joined;
+          }
+          if (s.status === 'minimum_reached' || s.status === 'reconfirm_required') pendingConfirmations++;
+        });
+      });
+
+      $('hostStatsGrid').innerHTML = `
+        <div class="stat-card"><small>${currentLang === 'ar' ? 'التجارب المنشورة' : 'Experiences Created'}</small><strong>${experiences.length}</strong></div>
+        <div class="stat-card"><small>${currentLang === 'ar' ? 'الجلسات النشطة' : 'Upcoming Active Sessions'}</small><strong>${totalSessions}</strong></div>
+        <div class="stat-card"><small>${currentLang === 'ar' ? 'إجمالي الزوار' : 'Total Booked Visitors'}</small><strong>${totalVisitors}</strong></div>
+        <div class="stat-card" style="${pendingConfirmations ? 'border-color:var(--terracotta);background:var(--terracotta-soft);' : ''}">
+          <small>${currentLang === 'ar' ? 'بانتظار إجراء المزارع' : 'Awaiting Host Action'}</small>
+          <strong style="${pendingConfirmations ? 'color:var(--terracotta);' : ''}">${pendingConfirmations}</strong>
+        </div>`;
+
+      const hostSelect = $('hostFilterSelect');
+      const currentHostFilter = hostSelect.value || 'All';
+      const uniqueHosts = [...new Set(experiences.map(e => e.hostName))];
+      hostSelect.innerHTML = `<option value="All">${currentLang === 'ar' ? `جميع المضيفين (${experiences.length})` : `All Demo Hosts (${experiences.length})`}</option>` +
+        uniqueHosts.map(h => `<option value="${escapeHtml(h)}" ${h === currentHostFilter ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
+
+      const filteredExps = currentHostFilter === 'All' ? experiences : experiences.filter(e => e.hostName === currentHostFilter);
+
+      const sessionRows = [];
+      const calcOptions = [];
+
+      filteredExps.forEach(exp => {
+        exp.sessions.forEach(s => {
+          const addonSummary = {};
+          let addonRevenue = 0;
+          s.members.forEach(m => {
+            (m.addons || []).forEach(a => {
+              addonSummary[a.name] = (addonSummary[a.name] || 0) + a.qty;
+              addonRevenue += a.qty * a.price;
+            });
+          });
+          const addonEntries = Object.entries(addonSummary);
+          const sessionFeePotential = exp.price * s.joined;
+          const grossPotential = sessionFeePotential + addonRevenue;
+
+          calcOptions.push({
+            id: s.id,
+            label: `${exp.title} (${s.dateTime})`,
+            price: exp.price,
+            visitors: s.joined,
+            productTotal: addonRevenue
+          });
+
+          const needsAction = s.status === 'minimum_reached' || s.status === 'reconfirm_required';
+          const alertPrompt = s.status === 'reconfirm_required'
+            ? (currentLang === 'ar'
+              ? `انخفض العدد عن الحد الأدنى (${s.joined} من ${exp.minGroup}) بعد إلغاء أحد الزوار. هل تؤكد الجلسة للعدد الأصغر؟`
+              : `Attendance dropped below minimum (${s.joined} of ${exp.minGroup} visitors) after a cancellation. Reconfirm for this smaller group or decline?`)
+            : (currentLang === 'ar'
+              ? `اكتمل الحد الأدنى للمجموعة (${exp.minGroup} زوار). هل تؤكد استضافة الجلسة؟`
+              : `Your minimum group requirement (${exp.minGroup} visitors) has been reached. Confirm this session?`);
+
+          sessionRows.push(`
+            <div class="session-row">
+              <div class="session-row-top">
+                <div>
+                  <span style="font-size:11px;font-weight:700;color:var(--terracotta);">${escapeHtml(exp.hostName)}</span>
+                  <strong style="display:block;font-size:15px;color:var(--palm);">${escapeHtml(exp.title)}</strong>
+                  <small style="color:var(--muted);">📅 ${escapeHtml(s.dateTime)} · ${s.joined} / ${exp.maxGroup} (Min ${exp.minGroup})</small>
+                </div>
+                <span class="status-badge status-${escapeHtml(s.status)}">${escapeHtml(statusLabel(s.status))}</span>
+              </div>
+
+              <div style="font-size:12px;color:var(--ink);margin-bottom:6px;">
+                <strong>${currentLang === 'ar' ? 'أعضاء المجموعة:' : 'Group Members:'}</strong> ${s.members.length
+                  ? s.members.map(m => `${escapeHtml(m.name)} (${m.guests})`).join(' · ')
+                  : (currentLang === 'ar' ? 'لا يوجد زوار بعد' : 'No visitors yet')}
+              </div>
+
+              <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+                <strong>${currentLang === 'ar' ? 'المنتجات المحجوزة:' : 'Reserved Farm Products (Unpaid):'}</strong>
+                ${addonEntries.length ? addonEntries.map(([k, v]) => `${v}× ${escapeHtml(k)}`).join(' · ') : (currentLang === 'ar' ? 'لا يوجد' : 'None reserved')}
+              </div>
+
+              <div style="font-size:11.5px;color:var(--palm);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:8px;">
+                <strong>${currentLang === 'ar' ? 'القيمة الإجمالية المحتملة:' : 'Potential Gross Value (Unpaid):'}</strong> AED ${grossPotential}
+                <span style="color:var(--muted);"> (AED ${sessionFeePotential} + AED ${addonRevenue})</span>
+              </div>
+
+              ${s.status === 'confirmed' ? `
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--palm);margin-top:6px;cursor:pointer;">
+                  <input type="checkbox" ${s.allowLateJoin ? 'checked' : ''} onchange="toggleLateJoin(${Number(exp.id)}, '${escapeHtml(s.id)}', this.checked)" />
+                  <span>${currentLang === 'ar' ? `السماح بانضمام زوار إضافيين حتى السعة القصوى (${exp.maxGroup})` : `Allow additional visitors to join up to max capacity (${exp.maxGroup})`}</span>
+                </label>` : ''}
+
+              ${needsAction ? `
+                <div class="confirm-alert">
+                  <strong style="display:block;font-size:13px;color:var(--terracotta-2);margin-bottom:8px;">
+                    ${escapeHtml(alertPrompt)}
+                  </strong>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="hostRespond(${Number(exp.id)}, '${escapeHtml(s.id)}', 'confirmed')">
+                      ${s.status === 'reconfirm_required' ? '✓ Reconfirm Smaller Group' : (currentLang === 'ar' ? '✓ تأكيد الجلسة' : '✓ Confirm Session')}
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="hostRespond(${Number(exp.id)}, '${escapeHtml(s.id)}', 'declined')">
+                      ${currentLang === 'ar' ? '✕ رفض الجلسة' : '✕ Decline Session'}
+                    </button>
+                  </div>
+                </div>` : ''}
+            </div>`);
+        });
+      });
+
+      $('hostSessionsList').innerHTML = sessionRows.length ? sessionRows.join('') : '<p style="color:var(--muted);font-size:13px;">No sessions found for this host.</p>';
+
+      const calcSelect = $('calcSessionSelect');
+      calcSelect.innerHTML = calcOptions.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.label)}</option>`).join('') +
+        `<option value="custom">${currentLang === 'ar' ? 'تقدير يدوي مخصص' : 'Custom Manual Estimate'}</option>`;
+
+      function syncCalcFromSelect() {
+        const picked = calcOptions.find(o => o.id === calcSelect.value);
+        if (picked) {
+          $('calcPrice').value = picked.price;
+          $('calcVisitors').value = picked.visitors;
+          $('calcProductTotal').value = picked.productTotal;
+        }
+        recalculateEarnings();
+      }
+
+      calcSelect.onchange = syncCalcFromSelect;
+      syncCalcFromSelect();
+    }
+
+    function recalculateEarnings() {
+      const price = Math.max(0, Number($('calcPrice').value || 0));
+      const visitors = Math.max(0, Number($('calcVisitors').value || 0));
+      const prodRev = Math.max(0, Number($('calcProductTotal').value || 0));
+      const sessionRev = price * visitors;
+      $('calcFormula').textContent = `AED ${price} × ${visitors}`;
+      $('calcSessionRev').textContent = `AED ${sessionRev}`;
+      $('calcProdRev').textContent = `AED ${prodRev}`;
+      $('calcGrossTotal').textContent = `AED ${sessionRev + prodRev}`;
+    }
+
+    function toggleLateJoin(expId, sessionId, allowed) {
+      const exp = experiences.find(e => e.id === Number(expId));
+      const session = exp ? exp.sessions.find(s => s.id === sessionId) : null;
+      if (!session) return;
+      session.allowLateJoin = !!allowed;
+      saveState();
+      showToast(allowed ? 'Additional bookings enabled up to max capacity.' : 'Confirmed session locked against new bookings.');
+    }
+
+    function hostRespond(expId, sessionId, decision) {
+      const exp = experiences.find(e => e.id === Number(expId));
+      const session = exp ? exp.sessions.find(s => s.id === sessionId) : null;
+      if (!session) return;
+      session.status = decision;
+      saveState();
+      renderHostDashboard();
+      showToast(decision === 'confirmed' ? 'Session confirmed! Visitor booking status updated.' : 'Session declined.');
+    }
+
+    /* =====================================================================
+       13. MY BOOKINGS & CANCELLATION
+       ===================================================================== */
+    function renderMyBookings() {
+      syncBookingStatusesFromSessions();
+      const container = $('myBookingsList');
+      if (!myBookings.length) {
+        container.innerHTML = `
+          <div class="detail-card" style="text-align:center;padding:44px 20px;">
+            <strong style="font-size:17px;color:var(--palm);display:block;margin-bottom:6px;">
+              ${currentLang === 'ar' ? 'لا توجد حجوزات بعد' : 'No group requests yet'}
+            </strong>
+            <p style="font-size:13px;color:var(--muted);max-width:420px;margin:0 auto 16px;">
+              ${currentLang === 'ar' ? 'استكشف تجارب الظفرة وانضم لمجموعة قائمة أو ابدأ موعداً جديداً.' : 'Explore Al Dhafra experiences, join an active group pool, or start a new date request.'}
+            </p>
+            <button type="button" class="btn btn-primary" data-nav="discover">${escapeHtml(t('heroExplore'))}</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = myBookings.map(b => {
+        const exp = experiences.find(e => e.id === b.expId);
+        const session = exp ? exp.sessions.find(s => s.id === b.sessionId) : null;
+        const currentStatus = b.status === 'cancelled' ? 'cancelled' : (session ? session.status : b.status);
+        const joined = session ? session.joined : b.guests;
+        const maxG = exp ? exp.maxGroup : 5;
+        const minG = exp ? exp.minGroup : 3;
+        const seatsLeft = Math.max(0, maxG - joined);
+        const inviteUrl = exp && session ? buildInviteUrl(exp, session) : '';
+        const sessionFeeVal = b.guests * (b.pricePerPerson || 0);
+        const prodVal = Math.max(0, (b.estimatedTotal || 0) - sessionFeeVal);
+
+        return `
+          <div class="detail-card">
+            <div class="session-row-top">
+              <div>
+                <span style="font-size:11px;font-weight:700;color:var(--terracotta);">📍 ${escapeHtml(b.location)}</span>
+                <h3 style="font-family:Georgia,serif;color:var(--palm);font-size:20px;margin:2px 0 4px;">${escapeHtml(b.expTitle)}</h3>
+                <small style="color:var(--muted);">
+                  📅 ${escapeHtml(b.dateTime)} · <strong>${escapeHtml(b.visitorName)}</strong> (${b.guests})
+                </small>
+              </div>
+              <span class="status-badge status-${escapeHtml(currentStatus)}">${escapeHtml(statusLabel(currentStatus))}</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;background:var(--cream);padding:12px;border-radius:13px;margin:12px 0;font-size:12.5px;">
+              <div><strong>${currentLang === 'ar' ? 'اكتمال المجموعة:' : 'Group Progress:'}</strong> ${joined} / ${maxG} (Min ${minG})</div>
+              <div><strong>${currentLang === 'ar' ? 'المنتجات:' : 'Reserved Products:'}</strong> ${b.addons && b.addons.length ? b.addons.map(a => `${a.qty}× ${escapeHtml(a.name)}`).join(', ') : (currentLang === 'ar' ? 'لا يوجد' : 'None')}</div>
+              <div><strong>${currentLang === 'ar' ? 'الإجمالي التقديري:' : 'Potential Total (Unpaid):'}</strong> AED ${b.estimatedTotal} <small style="color:var(--muted);">(AED ${sessionFeeVal} + AED ${prodVal})</small></div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openExperience(${Number(b.expId)}, '${escapeHtml(b.sessionId)}')">${escapeHtml(t('openSessionBtn'))}</button>
+              ${(inviteUrl && currentStatus !== 'cancelled' && currentStatus !== 'declined' && seatsLeft > 0) ? `
+                <button type="button" class="btn btn-primary btn-sm" data-copy-url="${escapeHtml(inviteUrl)}">${escapeHtml(t('copyLinkBtn'))} (${seatsLeft})</button>` : ''}
+              ${currentStatus !== 'cancelled' ? `
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--bad-fg);border-color:#e5b8b4;margin-inline-start:auto;" onclick="cancelUserBooking('${escapeHtml(b.bookingId)}')">${escapeHtml(t('cancelReqBtn'))}</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function cancelUserBooking(bookingId) {
+      const booking = myBookings.find(b => b.bookingId === bookingId);
+      if (!booking || booking.status === 'cancelled') return;
+
+      const exp = experiences.find(e => e.id === booking.expId);
+      const session = exp ? exp.sessions.find(s => s.id === booking.sessionId) : null;
+      let triggeredReconfirm = false;
+
+      if (session) {
+        const wasConfirmed = session.status === 'confirmed';
+        const memberIdx = session.members.findIndex(m => m.memberId === booking.memberId || m.bookingId === booking.bookingId);
+        if (memberIdx > -1) {
+          const removed = session.members.splice(memberIdx, 1)[0];
+          session.joined = Math.max(0, session.joined - removed.guests);
+        } else {
+          session.joined = Math.max(0, session.joined - booking.guests);
+        }
+
+        if (session.joined < exp.minGroup) {
+          if (wasConfirmed) {
+            session.status = 'reconfirm_required';
+            triggeredReconfirm = true;
+          } else if (session.status === 'minimum_reached') {
+            session.status = 'forming';
+          }
+        }
+      }
+
+      booking.status = 'cancelled';
+      saveState();
+      renderMyBookings();
+      showToast(triggeredReconfirm
+        ? 'Booking cancelled. Attendance fell below minimum — farmer must reconfirm.'
+        : 'Booking request cancelled and seats released.');
+    }
+
+    /* =====================================================================
+       14. OPTIONAL SUPABASE CONFIGURATION DIALOG
+       ===================================================================== */
+    function openBackendConfigModal() {
+      const urlVal = backendConfig ? backendConfig.url : '';
+      const keyVal = backendConfig ? backendConfig.anonKey : '';
+      const ar = currentLang === 'ar';
+      $('bookingModalContent').innerHTML = `
+        <div class="eyebrow">${ar ? 'حالة البيانات التجريبية' : 'Prototype Data Status'}</div>
+        <h2 id="bookingModalTitle" style="font-family:Georgia,serif;color:var(--palm);margin:8px 0 6px;">${ar ? 'إعداد إرسال نسخة إلى Supabase' : 'Optional Supabase Snapshot Export'}</h2>
+        <div class="invite-sync-notice" role="note" style="margin:0 0 14px;">
+          ${ar
+            ? '<strong>مهم:</strong> يمكن لهذا النموذج إرسال نسخة من بيانات التجارب إلى جدول Supabase فقط. لا يقرأ الحجوزات المشتركة ولا يحدّثها لحظياً. لذلك لا تزال روابط الدعوة لقطات ثابتة، ولا تتم مزامنة الحجوزات بين الأجهزة.'
+            : '<strong>Important:</strong> This prototype can send a snapshot of experience data to a Supabase table only. It does not read shared bookings back or receive live updates. Invitation links therefore remain fixed snapshots, and bookings do not sync between devices.'}
+        </div>
+        <form id="backendForm" class="form-grid">
+          <label class="field">${ar ? 'رابط مشروع Supabase' : 'Supabase Project URL'}
+            <input name="sbUrl" type="url" value="${escapeHtml(urlVal)}" placeholder="https://your-project.supabase.co" />
+          </label>
+          <label class="field">${ar ? 'مفتاح Supabase العام (Anon Key)' : 'Supabase Public Anon Key'}
+            <input name="sbKey" type="text" value="${escapeHtml(keyVal)}" placeholder="eyJhbGciOi..." />
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">${ar ? 'حفظ واختبار اتصال التصدير' : 'Save &amp; Test Export Connection'}</button>
+            ${backendConfig ? `<button type="button" class="btn btn-outline" id="clearBackendBtn">${ar ? 'إزالة إعداد الاتصال' : 'Remove Export Config'}</button>` : ''}
+          </div>
+        </form>`;
+
+      $('bookingModal').classList.add('show');
+
+      if ($('clearBackendBtn')) {
+        $('clearBackendBtn').onclick = () => {
+          safeStore.remove(STORAGE_KEY_BACKEND);
+          backendConfig = null;
+          applyLanguageText();
+          closeModal();
+          showToast(currentLang === 'ar' ? 'تمت إزالة إعداد Supabase. يعمل النموذج محلياً على هذا المتصفح.' : 'Supabase export config removed. This prototype is running locally in this browser.');
+        };
+      }
+
+      $('backendForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const url = String(fd.get('sbUrl') || '').trim();
+        const anonKey = String(fd.get('sbKey') || '').trim();
+        if (!url || !anonKey) {
+          showToast('Enter both Supabase URL and Anon Key, or close to stay in Demo Mode.');
+          return;
+        }
+        try {
+          const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/`, {
+            headers: { 'apikey': anonKey, 'Authorization': `Bearer ${anonKey}` }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          backendConfig = { url, anonKey };
+          safeStore.set(STORAGE_KEY_BACKEND, JSON.stringify(backendConfig));
+          await pushToOptionalSupabase();
+          applyLanguageText();
+          closeModal();
+          showToast(currentLang === 'ar' ? 'تم التحقق من اتصال Supabase. إرسال نسخة البيانات فقط؛ المزامنة المباشرة غير متاحة.' : 'Supabase export connection verified. Snapshot export only; live multi-device booking sync is not available.');
+        } catch (_) {
+          showToast('Could not verify Supabase credentials. Staying in Browser Demo Mode.');
+        }
+      };
+    }
+
+    /* =====================================================================
+       15. GLOBAL EVENT LISTENERS & INITIALIZATION
+       ===================================================================== */
+    document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) switchView(navBtn.dataset.nav);
+
+      const copyBtn = e.target.closest('[data-copy-url]');
+      if (copyBtn) copyText(copyBtn.dataset.copyUrl);
+    });
+
+    $('mobileMenuBtn').onclick = () => $('navTabs').classList.toggle('open');
+    $('closeModalBtn').onclick = closeModal;
+    $('bookingModal').addEventListener('click', (e) => { if (e.target === $('bookingModal')) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    $('categoryChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cat]');
+      if (!chip) return;
+      activeCategory = chip.dataset.cat;
+      renderDiscover();
+    });
+
+    ['searchQuery', 'locationFilter', 'priceFilter', 'availabilityFilter'].forEach(id => {
+      $(id).addEventListener('input', renderDiscover);
+      $(id).addEventListener('change', renderDiscover);
+    });
+
+    $('hostFilterSelect').addEventListener('change', renderHostDashboard);
+    ['calcPrice', 'calcVisitors', 'calcProductTotal'].forEach(id => {
+      $(id).addEventListener('input', recalculateEarnings);
+    });
+
+    $('createExpForm').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const rawDate = String(fd.get('firstDate') || '');
+      if (!rawDate || rawDate < getTodayLocalISO()) {
+        showToast('Session date cannot be in the past.');
+        return;
+      }
+
+      const minG = Math.max(2, Number(fd.get('minGroup')));
+      const maxG = Math.max(minG, Number(fd.get('maxGroup')));
+      const dateObj = new Date(rawDate + 'T00:00:00');
+      const formattedDate = isNaN(dateObj) ? rawDate : dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      const firstSlot = `${formattedDate} · ${String(fd.get('firstTime') || '9:30 AM')}`;
+
+      function parseAddon(raw, fallbackId) {
+        if (!raw || !raw.trim()) return null;
+        const parts = raw.split('—');
+        const name = parts[0].trim();
+        const price = parts[1] ? Math.max(1, Number(parts[1].replace(/[^\d.]/g, '')) || 35) : 35;
+        return { id: fallbackId, name, price };
+      }
+
+      const addons = [
+        parseAddon(fd.get('addon1'), uid('ad')),
+        parseAddon(fd.get('addon2'), uid('ad'))
+      ].filter(Boolean);
+
+      const chosenArt = String(fd.get('imagePreset') || 'dates');
+
+      const newExp = {
+        id: Date.now(),
+        title: String(fd.get('title') || '').trim(),
+        category: String(fd.get('category') || 'Date Farm Experiences'),
+        hostName: String(fd.get('hostName') || '').trim(),
+        hostBio: String(fd.get('description') || '').trim(),
+        location: String(fd.get('location') || 'Liwa Oasis'),
+        duration: String(fd.get('duration') || '60 mins').trim(),
+        price: Math.max(1, Number(fd.get('price'))),
+        minGroup: minG,
+        maxGroup: maxG,
+        artKey: ARTWORKS[chosenArt] ? chosenArt : 'dates',
+        highlights: [
+          String(fd.get('description') || '').trim(),
+          `Hosted in ${String(fd.get('location') || 'Liwa Oasis')} with a minimum group of ${minG} and maximum of ${maxG} visitors`,
+          'Optional farm-gate product reservation available at the end of the session'
+        ],
+        addons,
+        sessions: [
+          {
+            id: uid('s'),
+            dateTime: firstSlot,
+            joined: 0,
+            status: 'forming',
+            allowLateJoin: false,
+            members: []
+          }
+        ]
+      };
+
+      experiences.unshift(newExp);
+      saveState();
+      e.target.reset();
+      $('createFirstDate').min = getTodayLocalISO();
+      $('createFirstDate').value = getTodayLocalISO();
+      renderHostDashboard();
+      showToast('New demo experience published! Switch to Visitor Demo to explore it in this browser.');
+    };
+
+    $('resetDemoBtn').onclick = () => {
+      safeStore.remove(STORAGE_KEY_EXP);
+      safeStore.remove(STORAGE_KEY_BOOKINGS);
+      experiences = JSON.parse(JSON.stringify(INITIAL_EXPERIENCES));
+      myBookings = [];
+      openedFromInvite = false;
+      saveState();
+      switchView('home');
+      showToast('Demo data restored to initial state.');
+    };
+
+    /* Boot Application */
+    $('heroImg').src = ARTWORKS.desert;
+    applyLanguageText();
+    updateNavAndCounts();
+
+    if (hydrateFromInviteParams()) {
+      openExperience(selectedExpId, highlightedSessionId);
+    } else {
+      renderFeatured();
+    }
+  </script>
+</body>
+</html>
