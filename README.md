@@ -1,9 +1,9 @@
-# Liwa Local Sessions
-### Experience the Real Al Dhafra
+# 🌴 Liwa Local Sessions
+## Experience the Real Al Dhafra
 
 **Liwa Local Sessions** is a digital platform concept designed to connect visitors with authentic local experiences hosted by farmers and community hosts in Al Dhafra, UAE.
 
-The platform aims to create new opportunities for local hosts to share their farms, traditions and products while helping visitors discover meaningful experiences beyond conventional tourism.
+The platform aims to help visitors discover local farms, traditions and cultural activities while creating potential new opportunities for local hosts to showcase their experiences and products.
 
 **Live Demo:** https://maatikhan.github.io/liwa-local-sessions/
 
@@ -11,70 +11,109 @@ The platform aims to create new opportunities for local hosts to share their far
 
 ## 1. The Problem
 
-Visitors looking for authentic local experiences may find it difficult to discover and book experiences directly with local farms and community hosts.
+Visitors interested in authentic local experiences may find it difficult to discover and book activities directly with local farms and community hosts.
 
-At the same time, local farmers and hosts have opportunities to share their agricultural activities, culture and products with visitors, but may lack a simple digital platform to organise and promote these experiences.
+At the same time, local farmers and community hosts have opportunities to share their agricultural activities, traditions and products with visitors, but may lack accessible digital tools to promote experiences and organise group visits.
 
 ## 2. Our Solution
 
-Liwa Local Sessions brings visitors and local hosts together through one easy-to-use digital platform.
+Liwa Local Sessions brings visitors and local hosts together through a digital platform built around group-based experiences.
 
-Visitors can explore local experiences, join group sessions, invite friends and discover additional farm products.
+**Visitors can:**
+- Discover local farm and cultural experiences.
+- Join existing groups or start a new group.
+- Invite friends to help complete a group.
+- Reserve optional local products, such as dates and honey.
+- Review their booking information.
 
-Local hosts can showcase experiences, manage booking requests and explore the potential earnings from hosting visitors.
+**Farmers and community hosts can:**
+- Create and showcase local experiences.
+- Set prices and group-size limits.
+- Review booking requests and group participation.
+- Manage demonstration sessions.
+- Estimate potential hosting and product revenue.
 
-The concept focuses on making local experiences easier to discover while creating additional income opportunities for participating hosts.
+The central idea is to bring visitors together until a minimum group size is reached, allowing hosts to review and confirm a group visit.
 
 ## 3. Key Features
 
 ### Visitor Experience
-- **Discover Experiences:** Explore available local farm and community experiences.
-- **Group Bookings:** Join existing groups or create a group with friends.
-- **Invite Friends:** Share experience invitations with others.
-- **Farm Products:** Explore optional local product add-ons, such as Khalas dates and Sidr honey.
-- **Booking Overview:** Review booking information through the visitor interface.
+
+| Feature | Description |
+|---|---|
+| Discover Experiences | Explore local farm and community activities. |
+| Group Bookings | Join an existing group or start a new one. |
+| Invite Friends | Share invitation links with other visitors. |
+| Local Products | Reserve optional products such as Khalas dates and Sidr honey. |
+| Booking Overview | Review group requests and booking statuses. |
+| Experience Details | View session information, prices and availability. |
 
 ### Farmer / Host Experience
-- **Host Dashboard:** Access a dedicated interface for managing experiences.
-- **Create Experiences:** Add and present local experiences.
-- **Booking Management:** Review and manage booking requests.
-- **Group Management:** View group participation for hosted experiences.
-- **Earnings Calculator:** Estimate potential revenue from hosting sessions.
+
+| Feature | Description |
+|---|---|
+| Farmer Dashboard | Access a dedicated host-management interface. |
+| Create Experiences | Add new experiences to the demonstration catalogue. |
+| Booking Management | Review, confirm or decline booking requests. |
+| Group Management | Monitor group participation and capacity. |
+| Revenue Calculator | Estimate potential hosting and product revenue. |
 
 ## 4. What Makes Liwa Local Sessions Different?
 
-The platform combines three elements:
+The concept combines three main elements:
 
-1. **Authentic Local Experiences:** Connecting visitors with local farms and community hosts.
-2. **Group-Based Participation:** Making it easier for visitors to experience activities together.
-3. **Additional Income Opportunities:** Exploring how hosting experiences and offering local products could benefit farmers and community hosts.
+**Authentic Local Experiences**
 
-Rather than functioning only as an experience-discovery platform, Liwa Local Sessions brings experience booking, group participation and local product discovery together.
+Connecting visitors with local farms, agricultural activities and community hosts.
+
+**Group-Based Participation**
+
+Allowing visitors to join together and reach the minimum group size required for a session.
+
+**Local Product Discovery**
+
+Providing opportunities to reserve local farm products alongside an experience.
+
+Rather than focusing only on experience discovery, Liwa Local Sessions brings group participation, experience booking and optional farm-product reservations together in one platform focused on Al Dhafra.
 
 ## 5. Target Users
 
-**Visitors and Tourists:** People interested in discovering authentic agricultural and cultural experiences in Al Dhafra.
+**Visitors and Tourists**
 
-**Local Farmers and Community Hosts:** People interested in presenting their farms, activities and local products to visitors.
+People interested in discovering authentic agricultural, cultural and community experiences in Al Dhafra.
+
+**Local Farmers and Community Hosts**
+
+People interested in showcasing their farms, activities, traditions and local products to visitors.
 
 ## 6. Technology
 
 The prototype is developed using:
 
-- HTML
-- CSS
-- JavaScript
-- Browser local storage for demonstration data
+- **HTML5** – Website structure.
+- **CSS3** – Styling and responsive layouts.
+- **JavaScript** – Interactive functionality and demonstration workflows.
+- **Browser Local Storage** – Saving demonstration bookings and data within the browser.
+- **GitHub Pages** – Website hosting.
 
-The website is hosted using GitHub Pages.
+## 7. External User Testing
 
-## External Testing
+The Liwa Local Sessions prototype received feedback from **four external university participants**.
 
-Two external university students independently tested the Liwa Local Sessions prototype on their mobile phones, exploring both the Visitor and Potential Host (Farmer Demo) experiences. Both participants provided positive overall feedback.
+Testing and feedback covered different perspectives:
 
-See [TESTING.md](TESTING.md) for the external testing report.
+- Visitor experience.
+- Potential farmer / host experience.
+- Business-oriented perspective.
+- General user perspective.
 
-## 7. Project Structure
+All four participants responded positively to the concept. One participant with a business-oriented perspective described the idea as new and potentially valuable.
+
+This feedback represents early qualitative validation, not comprehensive market research.
+
+For the full testing overview, see **[TESTING.md](TESTING.md)**.
+
+## 8. Project Structure
 
 | File | Purpose |
 |---|---|
@@ -82,20 +121,51 @@ See [TESTING.md](TESTING.md) for the external testing report.
 | `README.md` | Project overview and documentation |
 | `TESTING.md` | External user testing report |
 
-## 8. How to Explore the Prototype
+## 9. How to Explore the Prototype
 
 1. Open the live demo.
 2. Explore the Visitor experience.
-3. Switch to Farmer Demo to explore the host dashboard.
-4. Try the available experience, group booking and host-management features.
+3. Browse the experience catalogue.
+4. Try joining a group and exploring the booking journey.
+5. Switch to Farmer Demo.
+6. Explore the farmer dashboard and create a demonstration experience.
 
 **Open the prototype:** https://maatikhan.github.io/liwa-local-sessions/
 
-## 9. Prototype Status
+## 10. Prototype Status and Limitations
 
-Liwa Local Sessions is currently a working demonstration prototype. It includes simulated booking and host-management functionality to demonstrate the proposed user experience. Real-world farm partnerships, live booking synchronisation and payment processing are not part of this prototype.
+Liwa Local Sessions is a working demonstration prototype designed to illustrate the proposed platform and its main user journeys.
 
-## 10. Project Vision
+The current prototype includes:
+
+- Simulated visitor and farmer roles.
+- Demonstration experiences and booking workflows.
+- Browser-stored demonstration data.
+- Invitation links that share a snapshot of group information.
+- Demonstration booking and host-management functionality.
+
+**Current limitations:**
+
+- Real user accounts and authentication are not implemented.
+- Bookings are stored locally in the browser and are not synchronised live between different devices.
+- Invitation links do not provide automatic real-time group updates.
+- Online payment processing is not implemented.
+- Real-world farm partnerships and confirmed host participation have not yet been established.
+
+These are opportunities for future development.
+
+## 11. Future Development
+
+Potential next steps include:
+
+- Introducing secure visitor and host accounts.
+- Implementing a shared database for multi-device booking synchronisation.
+- Developing integrated payment functionality.
+- Establishing partnerships with local farms and community organisations.
+- Expanding the catalogue of verified Al Dhafra experiences.
+- Measuring visitor participation and economic opportunities for local hosts.
+
+## 12. Project Vision
 
 Our vision is to help visitors experience the real Al Dhafra while creating new digital opportunities for local farmers and community hosts.
 
